@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>결제 실패 | 플레인홈 PLAINHOME</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="pay.css">
+</head>
+<body class="pay-page">
+  <header class="pay-header">
+    <div class="container">
+      <a href="../" class="logo" aria-label="플레인홈 홈으로">
+        <svg class="logo-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M6 18 L20 6 L34 18 V34 H6 Z" /><path d="M6 21 H34" /><circle cx="11" cy="17.5" r="0.8" class="logo-dot" /></svg>
+        <span class="logo-text">plainhome</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="pay-wrap">
+    <section class="pay-card result">
+      <div class="result-icon fail"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></div>
+      <h1 id="title">결제가 완료되지 않았어요</h1>
+      <p class="sub" id="message">결제되지 않았으니 안심하세요. 다시 시도하시거나 연락 주세요.</p>
+      <dl>
+        <div><dt>사유</dt><dd id="r-msg">-</dd></div>
+        <div><dt>오류 코드</dt><dd id="r-code">-</dd></div>
+      </dl>
+      <div class="actions">
+        <a href="index.html" class="btn btn-primary" id="retry">다시 결제하기</a>
+        <a href="tel:010-0482-7315" class="btn btn-ghost">전화 문의</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+  (function () {
+    var q = new URLSearchParams(location.search);
+    var code = q.get('code') || '';
+    document.getElementById('r-code').textContent = code || '-';
+    document.getElementById('r-msg').textContent = q.get('message') || '-';
+    if (code === 'PAY_PROCESS_CANCELED') document.getElementById('title').textContent = '결제를 취소하셨어요';
+    // 다시 결제할 때 견적번호·구분을 그대로 채워 줌
+    var back = new URLSearchParams();
+    if (q.get('quote')) back.set('quote', q.get('quote'));
+    if (q.get('type')) back.set('type', q.get('type'));
+    if (back.toString()) document.getElementById('retry').href = 'index.html?' + back.toString();
+  })();
+  </script>
+</body>
+</html>

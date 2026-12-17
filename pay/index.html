@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>온라인 결제 | 플레인홈 PLAINHOME</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#2B7BF2">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="pay.css">
+  <script src="https://js.tosspayments.com/v2/standard"></script>
+</head>
+<body class="pay-page">
+
+  <header class="pay-header">
+    <div class="container">
+      <a href="../" class="logo" aria-label="플레인홈 홈으로">
+        <svg class="logo-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <path d="M6 18 L20 6 L34 18 V34 H6 Z" /><path d="M6 21 H34" />
+          <circle cx="11" cy="17.5" r="0.8" class="logo-dot" />
+        </svg>
+        <span class="logo-text">plainhome</span>
+      </a>
+      <a href="../" class="back">← 홈으로</a>
+    </div>
+  </header>
+
+  <main class="pay-wrap">
+    <p class="test-banner" id="test-banner"><b>테스트 결제</b><span>지금은 시험용 결제입니다. 카드 정보를 입력해도 실제로 돈이 빠져나가지 않아요.</span></p>
+
+    <form class="pay-card" id="pay-form" novalidate>
+      <h1>홈페이지 제작비 결제</h1>
+      <p class="sub">견적서를 받으신 뒤, 아래 내용을 확인하고 결제해 주세요.</p>
+
+      <div class="pay-type" role="radiogroup" aria-label="결제 구분">
+        <label><input type="radio" name="type" value="계약금" checked><span>계약금</span></label>
+        <label><input type="radio" name="type" value="잔금"><span>잔금</span></label>
+        <label><input type="radio" name="type" value="기타"><span>기타</span></label>
+      </div>
+
+      <div class="inq-row">
+        <label class="inq-field">
+          <span>견적번호 <span class="req">*</span></span>
+          <input name="quote" required maxlength="30" placeholder="PH-20261217-01" autocomplete="off">
+        </label>
+        <label class="inq-field">
+          <span>결제 금액 (원, 부가세 포함) <span class="req">*</span></span>
+          <input name="amount" required inputmode="numeric" placeholder="819,500" autocomplete="off">
+        </label>
+      </div>
+      <div class="inq-row">
+        <label class="inq-field">
+          <span>성함 · 사무소명 <span class="req">*</span></span>
+          <input name="name" required maxlength="40" autocomplete="name" placeholder="김OO / OO법률사무소">
+        </label>
+        <label class="inq-field">
+          <span>연락처 <span class="req">*</span></span>
+          <input name="phone" required maxlength="20" inputmode="tel" autocomplete="tel" placeholder="010-1234-5678">
+        </label>
+      </div>
+      <label class="inq-field">
+        <span>이메일 <small>(영수증을 받을 주소)</small></span>
+        <input name="email" type="email" maxlength="100" autocomplete="email" placeholder="선택 입력">
+      </label>
+
+      <div class="amount-box"><span>결제할 금액</span><b id="amount-view">0<small>원</small></b></div>
+
+      <!-- 토스페이먼츠 결제수단 선택 · 약관 동의 영역 -->
+      <div class="widget-area" id="payment-method"></div>
+      <div class="widget-area" id="agreement" style="min-height:0"></div>
+
+      <button type="submit" class="btn btn-primary pay-btn" id="pay-btn" disabled>결제하기</button>
+      <p class="pay-status" id="pay-status" role="alert"></p>
+      <p class="pay-note">결제는 토스페이먼츠를 통해 안전하게 처리됩니다. 결제 관련 문의는 <a href="tel:010-0482-7315">010-0482-7315</a> 또는 <a href="mailto:hello@plainhomeweb.com">hello@plainhomeweb.com</a>으로 연락 주세요.</p>
+    </form>
+  </main>
+
+  <script src="pay.js"></script>
+</body>
+</html>

@@ -8,7 +8,9 @@
   --blue-deep: #1A5FD0;     /* 버튼 hover, 진한 강조 */
   --blue-soft: #E8F1FF;     /* 아이콘 배경, 옅은 강조 */
   --cyan: #56C6EE;          /* 그라데이션 보조 */
-  --sky: #F4F8FE;           /* 섹션 배경 (하늘빛) */
+  --bg: #EAF3FF;            /* 페이지 기본 배경 (밝은 하늘빛) */
+  --sky: #DCEAFC;           /* 번갈아 나오는 섹션 배경 (조금 더 진한 하늘빛) */
+  --field: #F3F8FF;         /* 흰 카드 안의 입력칸 · 상자 */
   --white: #FFFFFF;
   --coral: #F2795A;         /* 포인트 색: 라벨, 숫자, 배지 (파란색과 대비) */
   --coral-deep: #D95E3F;
@@ -34,7 +36,7 @@ body {
   margin: 0;
   font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
   color: var(--ink);
-  background: var(--white);
+  background: var(--bg);
   font-size: 16px;
   line-height: 1.7;
   word-break: keep-all;
@@ -121,7 +123,7 @@ p { margin: 0; }
   transition: background-color .3s, box-shadow .3s;
 }
 .site-header.scrolled {
-  background: rgba(255, 255, 255, 0.88);
+  background: rgba(234, 243, 255, 0.9);
   backdrop-filter: blur(12px);
   box-shadow: 0 1px 0 var(--line);
 }
@@ -175,7 +177,7 @@ p { margin: 0; }
     radial-gradient(40% 50% at 12% 18%, rgba(86, 198, 238, 0.22), transparent 70%),
     radial-gradient(35% 45% at 92% 8%, rgba(43, 123, 242, 0.18), transparent 70%),
     radial-gradient(30% 40% at 70% 95%, rgba(255, 200, 170, 0.30), transparent 70%),
-    linear-gradient(180deg, #F2F8FF 0%, #FFFFFF 100%);
+    linear-gradient(180deg, #D9E9FF 0%, var(--bg) 100%);
 }
 .hero-grid {
   display: grid;
@@ -312,7 +314,7 @@ p { margin: 0; }
 /* ---------- Sections ---------- */
 .section { padding: 120px 0; }
 .section-sky { background: var(--sky); }
-.section-white { background: var(--white); }
+.section-white { background: var(--bg); }
 
 .section-head { max-width: 680px; margin-bottom: 56px; }
 .section-head h2 { font-size: clamp(28px, 3.2vw, 40px); font-weight: 800; margin-bottom: 16px; letter-spacing: -0.03em; }
@@ -353,7 +355,7 @@ p { margin: 0; }
   transition: color .2s, transform .2s;
 }
 .work-card:hover .work-link { color: var(--blue-deep); transform: translateX(3px); }
-.work-preview { background: linear-gradient(160deg, #EAF3FF, #F7FBFF); padding: 28px 24px 0; }
+.work-preview { background: linear-gradient(160deg, #DCEAFC, #F0F6FF); padding: 28px 24px 0; }
 .work-preview .shot {
   border-radius: 10px 10px 0 0; overflow: hidden;
   box-shadow: 0 -2px 24px rgba(30, 70, 140, 0.12);
@@ -375,7 +377,7 @@ p { margin: 0; }
 }
 
 /* Mood: 예술적인 사진 갤러리 */
-.mood { background: var(--white); overflow: hidden; }
+.mood { background: var(--bg); overflow: hidden; }
 .mood-head { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: end; margin-bottom: 56px; }
 .mood-head h2 { font-size: clamp(30px, 3.6vw, 46px); font-weight: 800; letter-spacing: -0.04em; line-height: 1.25; }
 .mood-head h2 em { font-style: normal; color: var(--coral); }
@@ -504,7 +506,7 @@ p { margin: 0; }
 .inq-field > span { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
 .inq-field input, .inq-field select, .inq-field textarea {
   width: 100%; font: inherit; font-size: 15px; color: var(--ink);
-  background: var(--sky); border: 1px solid rgba(20, 36, 61, 0.12); border-radius: 10px;
+  background: var(--field); border: 1px solid rgba(20, 36, 61, 0.12); border-radius: 10px;
   padding: 12px 14px; transition: border-color .2s, box-shadow .2s, background-color .2s;
 }
 .inq-field textarea { resize: vertical; min-height: 110px; line-height: 1.6; }

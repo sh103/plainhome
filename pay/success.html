@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>결제 확인 | 플레인홈 PLAINHOME</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="pay.css">
+</head>
+<body class="pay-page">
+  <header class="pay-header">
+    <div class="container">
+      <a href="../" class="logo" aria-label="플레인홈 홈으로">
+        <svg class="logo-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M6 18 L20 6 L34 18 V34 H6 Z" /><path d="M6 21 H34" /><circle cx="11" cy="17.5" r="0.8" class="logo-dot" /></svg>
+        <span class="logo-text">plainhome</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="pay-wrap">
+    <section class="pay-card result">
+      <div class="result-icon ok" id="icon"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h1 id="title">결제를 확인하고 있어요</h1>
+      <p class="sub" id="message">잠시만 기다려 주세요.</p>
+      <dl>
+        <div><dt>견적번호</dt><dd id="r-quote">-</dd></div>
+        <div><dt>결제 구분</dt><dd id="r-type">-</dd></div>
+        <div><dt>결제 금액</dt><dd id="r-amount">-</dd></div>
+        <div><dt>주문번호</dt><dd id="r-order">-</dd></div>
+      </dl>
+      <div class="actions">
+        <a href="../" class="btn btn-primary">홈으로</a>
+        <a href="../#contact" class="btn btn-ghost">문의하기</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+  (function () {
+    'use strict';
+    /* 결제 승인 서버 주소
+       토스페이먼츠는 이 페이지로 돌아온 뒤 "서버"가 시크릿 키로 결제 승인 API를 불러야 결제가 끝납니다.
+       시크릿 키는 홈페이지에 넣으면 안 되므로, 승인 서버(예: Supabase Edge Function)를 만든 뒤 주소를 여기에 적으세요.
+       비어 있으면 테스트 안내만 보여 줍니다. */
+    var CONFIRM_ENDPOINT = '';
+
+    var q = new URLSearchParams(location.search);
+    var paymentKey = q.get('paymentKey'), orderId = q.get('orderId'), amount = parseInt(q.get('amount'), 10);
+    function $(id) { return document.getElementById(id); }
+    function set(id, v) { $(id).textContent = v; }
+    function fail(title, msg) {
+      $('icon').className = 'result-icon fail';
+      $('icon').innerHTML = '<svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg>';
+      set('title', title); set('message', msg);
+    }
+
+    set('r-quote', q.get('quote') || '-');
+    set('r-type', q.get('type') || '-');
+    set('r-amount', isNaN(amount) ? '-' : amount.toLocaleString('ko-KR') + '원');
+    set('r-order', orderId || '-');
+
+    if (!paymentKey || !orderId || isNaN(amount)) {
+      fail('결제 정보를 찾을 수 없어요', '결제 페이지에서 다시 시도해 주세요.');
+      return;
+    }
+
+    // 결제 요청 때 저장한 금액과 같은지 확인 (금액 조작 방지 1차 확인 — 최종 확인은 승인 서버에서)
+    var saved = null;
+    try { saved = JSON.parse(sessionStorage.getItem('plainhome-pay')); } catch (e) {}
+    if (saved && (saved.orderId !== orderId || saved.amount !== amount)) {
+      fail('결제 금액이 맞지 않아요', '요청한 금액과 다르게 결제가 시도되어 진행하지 않았습니다. 다시 결제해 주세요.');
+      return;
+    }
+
+    if (!CONFIRM_ENDPOINT) {
+      set('title', '테스트 결제가 끝났어요');
+      set('message', '시험용 결제라 실제로 돈이 빠져나가지 않았습니다. 실제 서비스에서는 이 단계에서 결제 승인이 이루어집니다.');
+      return;
+    }
+
+    fetch(CONFIRM_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ paymentKey: paymentKey, orderId: orderId, amount: amount })
+    })
+      .then(function (res) { return res.json().then(function (data) { return { ok: res.ok, data: data }; }); })
+      .then(function (r) {
+        if (!r.ok) throw new Error((r.data && r.data.message) || '승인 실패');
+        try { sessionStorage.removeItem('plainhome-pay'); } catch (e) {}
+        set('title', '결제가 완료되었어요');
+        set('message', '감사합니다. 영수증은 입력하신 이메일로 발송됩니다.');
+      })
+      .catch(function (err) {
+        fail('결제를 완료하지 못했어요', err.message + ' · 결제되지 않았으니 다시 시도하시거나 010-0482-7315로 연락 주세요.');
+      });
+  })();
+  </script>
+</body>
+</html>
