@@ -6,8 +6,11 @@
   var mobileNav = document.getElementById('mobile-nav');
 
   // 스크롤하면 헤더에 배경을 깔아 아래 섹션 위에서도 메뉴가 잘 보이게 함
+  // 첫 화면을 지나면 오른쪽 아래에 빠른 연락 아이콘(이메일·전화)을 보여 줌
+  var quick = document.getElementById('quick-contact');
   function onScroll() {
     header.classList.toggle('scrolled', window.scrollY > 24);
+    if (quick) quick.classList.toggle('show', window.scrollY > 600);
   }
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
@@ -39,7 +42,7 @@
 
   // 섹션이 화면에 들어올 때 부드럽게 나타나게 함
   var targets = document.querySelectorAll(
-    '.section-head, .service-card, .work-card, .process-list li, .price-card, .about-photo, .about-copy, .contact-inner'
+    '.section-head, .mood-head, .gallery figure, .service-card, .work-card, .process-list li, .price-card, .about-photo, .about-copy, .contact-inner'
   );
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {

@@ -23,10 +23,12 @@ work/               작업사례 샘플 사이트 (가상의 업체, 상단에 �
 
 | 이름 | 값 | 용도 |
 |---|---|---|
-| 네이비 | `#16213A` | 첫 화면, 강조 배경 |
-| 황동색 | `#A87C34` | 버튼, 포인트 |
-| 웜 베이지 | `#EFE6D8` | 섹션 배경 |
-| 크림 | `#F7F1E7` | 섹션 배경 |
+| 맑은 블루 | `#2B7BF2` | 메인 색: 버튼, 강조, 상담 영역 배경 |
+| 하늘 | `#F4F8FE` | 섹션 배경 (흰색과 번갈아) |
+| 잉크 | `#14243D` | 글자, 푸터 |
+| 골드 | `#E3A548` | 작은 포인트 (로고 점, 리본) |
+
+색은 `css/style.css` 맨 위 `:root`에서 한 번에 바꿀 수 있습니다.
 
 ## 가상 정보 (실제 정보로 바꿔야 함)
 
@@ -52,7 +54,10 @@ work/               작업사례 샘플 사이트 (가상의 업체, 상단에 �
 ## 사진 출처
 
 Unsplash 무료 라이선스 사진 (상업적 사용 가능)
-- `assets/img/hero-office.jpg` — photo-1497366216548-37526070297c
+- `assets/img/art-curves.jpg` — photo-1518005020951-eccb494ad742 (첫 화면 아치 사진)
+- `assets/img/art-geometry.jpg` — photo-1487958449943-2429e8be8625
+- `assets/img/art-interior.jpg` — photo-1519710164239-da123dc03ef4
+- `assets/img/art-lake.jpg` — photo-1497436072909-60f360e1d4b1
 - `assets/img/about-workspace.jpg` — photo-1497215728101-856f4ea42174
 
 ## 도메인(plainhomeweb.com) 연결할 때 바꿀 곳
