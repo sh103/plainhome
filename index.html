@@ -37,12 +37,12 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body class="home">
 
   <!-- ===== Header ===== -->
   <header class="site-header" id="top">
     <div class="container header-inner">
-      <a href="#top" class="logo" aria-label="플레인홈 홈으로">
+      <a href="index.html" class="logo" aria-label="플레인홈 홈으로">
         <svg class="logo-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
           <path d="M6 18 L20 6 L34 18 V34 H6 Z" />
           <path d="M6 21 H34" />
@@ -51,37 +51,37 @@
         <span class="logo-text">plainhome</span>
       </a>
       <nav class="main-nav" aria-label="주요 메뉴">
-        <a href="#work">작업사례</a>
-        <a href="#services">서비스</a>
-        <a href="#pricing">가격</a>
-        <a href="#about">회사소개</a>
+        <a href="work.html">작업사례</a>
+        <a href="services.html">서비스</a>
+        <a href="pricing.html">가격</a>
+        <a href="about.html">회사소개</a>
       </nav>
-      <a href="#contact" class="btn btn-primary btn-sm header-cta">상담 신청</a>
+      <a href="contact.html" class="btn btn-primary btn-sm header-cta">상담 신청</a>
       <button class="menu-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobile-nav">
         <span></span><span></span><span></span>
       </button>
     </div>
     <nav class="mobile-nav" id="mobile-nav" aria-label="모바일 메뉴">
-      <a href="#top">홈</a>
-      <a href="#work">작업사례</a>
-      <a href="#services">서비스</a>
-      <a href="#pricing">가격</a>
-      <a href="#about">회사소개</a>
-      <a href="#contact" class="btn btn-primary">상담 신청</a>
+      <a href="index.html" class="active" aria-current="page">홈</a>
+      <a href="work.html">작업사례</a>
+      <a href="services.html">서비스</a>
+      <a href="pricing.html">가격</a>
+      <a href="about.html">회사소개</a>
+      <a href="contact.html" class="btn btn-primary">상담 신청</a>
     </nav>
   </header>
 
   <main>
     <!-- ===== Hero ===== -->
-    <section class="hero" data-page="home">
+    <section class="hero">
       <div class="container hero-grid">
         <div class="hero-copy">
           <p class="eyebrow">Web design for professionals</p>
           <h1>신뢰는 <em>첫 화면</em>에서<br>결정됩니다.</h1>
           <p class="lead">법률·세무·의료 전문가를 위한<br>단정하고 품격 있는 홈페이지를 만듭니다.</p>
           <div class="hero-actions">
-            <a href="#contact" class="btn btn-primary">무료 상담 신청</a>
-            <a href="#work" class="btn btn-ghost">작업사례 보기</a>
+            <a href="contact.html" class="btn btn-primary">무료 상담 신청</a>
+            <a href="work.html" class="btn btn-ghost">작업사례 보기</a>
           </div>
         </div>
 
@@ -121,112 +121,25 @@
     </section>
 
     <!-- ===== Home: 메뉴 바로가기 ===== -->
-    <section class="home-links" data-page="home" aria-label="메뉴 바로가기">
+    <section class="home-links" aria-label="메뉴 바로가기">
       <div class="container links-grid">
-        <a href="#work" class="link-card">
+        <a href="work.html" class="link-card">
           <span class="lc-num">01</span><b>작업사례</b><span>업종별 샘플 사이트를 직접 둘러보세요</span><i aria-hidden="true">→</i>
         </a>
-        <a href="#services" class="link-card">
+        <a href="services.html" class="link-card">
           <span class="lc-num">02</span><b>서비스</b><span>제작부터 관리까지, 진행 순서 안내</span><i aria-hidden="true">→</i>
         </a>
-        <a href="#pricing" class="link-card">
+        <a href="pricing.html" class="link-card">
           <span class="lc-num">03</span><b>가격</b><span>베이직 79만원부터, 숨은 비용 없이</span><i aria-hidden="true">→</i>
         </a>
-        <a href="#about" class="link-card">
+        <a href="about.html" class="link-card">
           <span class="lc-num">04</span><b>회사소개</b><span>꾸밈보다 본질을, 플레인홈 이야기</span><i aria-hidden="true">→</i>
         </a>
       </div>
     </section>
 
-    <!-- ===== Services ===== -->
-    <section class="section section-white" id="services" data-page="services">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Services</p>
-          <h2>홈페이지에 필요한 모든 것,<br>한 곳에서 해결합니다.</h2>
-          <p class="section-sub">바쁜 전문가가 신경 쓰지 않아도 되도록, 기획부터 관리까지 플레인홈이 맡습니다.</p>
-        </div>
-        <div class="service-grid">
-          <article class="service-card">
-            <div class="service-icon">
-              <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8M12 18v3"/></svg>
-            </div>
-            <h3>맞춤 디자인</h3>
-            <p>템플릿을 그대로 쓰지 않습니다. 사무소의 분위기와 전문 분야에 맞춰 처음부터 설계합니다.</p>
-          </article>
-          <article class="service-card">
-            <div class="service-icon">
-              <svg viewBox="0 0 24 24" fill="none"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>
-            </div>
-            <h3>모바일 최적화</h3>
-            <p>고객 대부분은 휴대폰으로 찾아봅니다. 어떤 화면에서도 읽기 쉽고 전화 한 번에 연결되게 만듭니다.</p>
-          </article>
-          <article class="service-card">
-            <div class="service-icon">
-              <svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg>
-            </div>
-            <h3>검색 노출 세팅</h3>
-            <p>네이버·구글 검색 등록과 기본 검색 최적화를 해 드려, 찾는 고객에게 사무소가 보이게 합니다.</p>
-          </article>
-          <article class="service-card">
-            <div class="service-icon">
-              <svg viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
-            </div>
-            <h3>관리 · 유지보수</h3>
-            <p>오픈 후에도 문구 수정, 사진 교체, 보안 점검까지. 연락 한 번이면 처리해 드립니다.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== Work ===== -->
-    <section class="section section-sky" id="work" data-page="work">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Work</p>
-          <h2>업종에 맞는 디자인을 제안합니다.</h2>
-          <p class="section-sub">아래는 플레인홈이 직접 제작한 <strong>샘플 디자인</strong>입니다. 실제 고객 사례가 아니며, 업종별 방향을 보여 드리기 위해 만들었습니다.</p>
-        </div>
-        <div class="work-grid">
-          <a class="work-card" href="work/seoyun-law/index.html">
-            <div class="work-preview">
-              <div class="shot"><img src="work/thumbs/seoyun-law.png" alt="" loading="lazy" width="640" height="400"></div>
-            </div>
-            <div class="work-info">
-              <span class="work-type">법률사무소</span>
-              <h3>서윤 법률사무소 <span class="sample-badge">샘플</span></h3>
-              <p>신뢰감을 주는 짙은 네이비와 절제된 문장으로 무게감을 살렸습니다. 첫 화면에서 바로 상담 예약이 가능합니다.</p>
-              <span class="work-link">샘플 사이트 보기 →</span>
-            </div>
-          </a>
-          <a class="work-card" href="work/baron-tax/index.html">
-            <div class="work-preview">
-              <div class="shot"><img src="work/thumbs/baron-tax.png" alt="" loading="lazy" width="640" height="400"></div>
-            </div>
-            <div class="work-info">
-              <span class="work-type">세무 · 회계</span>
-              <h3>바른 세무회계 <span class="sample-badge">샘플</span></h3>
-              <p>차분한 그린 톤으로 안정감을 주고, 서비스별 요금과 상담 절차를 한눈에 볼 수 있게 정리했습니다.</p>
-              <span class="work-link">샘플 사이트 보기 →</span>
-            </div>
-          </a>
-          <a class="work-card" href="work/hanul-clinic/index.html">
-            <div class="work-preview">
-              <div class="shot"><img src="work/thumbs/hanul-clinic.png" alt="" loading="lazy" width="640" height="400"></div>
-            </div>
-            <div class="work-info">
-              <span class="work-type">병원 · 의원</span>
-              <h3>하늘 내과의원 <span class="sample-badge">샘플</span></h3>
-              <p>밝고 편안한 색감에 진료 시간과 오시는 길을 가장 위에 두어, 환자가 필요한 정보를 바로 찾게 했습니다.</p>
-              <span class="work-link">샘플 사이트 보기 →</span>
-            </div>
-          </a>
-        </div>
-      </div>
-    </section>
-
     <!-- ===== Mood (gallery) ===== -->
-    <section class="section mood" aria-labelledby="mood-title" data-page="home">
+    <section class="section mood" aria-labelledby="mood-title">
       <div class="container">
         <div class="mood-head">
           <div>
@@ -252,112 +165,8 @@
       </div>
     </section>
 
-    <!-- ===== Process ===== -->
-    <section class="section section-sky" id="process" data-page="services">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Process</p>
-          <h2>진행은 단순하게, 결과는 확실하게.</h2>
-        </div>
-        <ol class="process-list">
-          <li>
-            <span class="step">01</span>
-            <h3>상담</h3>
-            <p>사무소의 강점과 고객층을 듣고, 필요한 페이지와 예산을 함께 정합니다.</p>
-          </li>
-          <li>
-            <span class="step">02</span>
-            <h3>기획 · 디자인</h3>
-            <p>화면 시안을 먼저 보여 드리고, 마음에 드실 때까지 다듬습니다.</p>
-          </li>
-          <li>
-            <span class="step">03</span>
-            <h3>제작</h3>
-            <p>PC와 모바일 모두에서 확인하며 실제 홈페이지로 만듭니다.</p>
-          </li>
-          <li>
-            <span class="step">04</span>
-            <h3>오픈 · 관리</h3>
-            <p>도메인 연결과 검색 등록까지 마치고, 오픈 후에도 계속 관리합니다.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- ===== Pricing ===== -->
-    <section class="section section-white" id="pricing" data-page="pricing">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Pricing</p>
-          <h2>투명한 가격, 숨은 비용 없이.</h2>
-          <p class="section-sub">부가세 별도. 정확한 비용은 상담 후 견적서로 안내해 드립니다.</p>
-        </div>
-        <div class="pricing-grid">
-          <article class="price-card">
-            <h3>베이직</h3>
-            <p class="price-desc">처음 홈페이지를 만드는 사무소</p>
-            <p class="price"><b>79</b>만원부터</p>
-            <ul>
-              <li>한 페이지 구성 (원페이지)</li>
-              <li>PC · 모바일 대응</li>
-              <li>전화 · 카카오톡 상담 버튼</li>
-              <li>네이버 · 구글 검색 등록</li>
-              <li>6개월 무상 유지보수</li>
-            </ul>
-            <a href="#contact" class="btn btn-outline">상담 신청</a>
-          </article>
-          <article class="price-card featured">
-            <span class="ribbon">가장 많이 선택</span>
-            <h3>스탠다드</h3>
-            <p class="price-desc">신뢰와 전문성을 보여 주고 싶은 사무소</p>
-            <p class="price"><b>149</b>만원부터</p>
-            <ul>
-              <li>최대 5페이지 구성</li>
-              <li>맞춤 디자인 시안 2종</li>
-              <li>업무 분야 · 구성원 소개</li>
-              <li>상담 예약 · 문의 기능</li>
-              <li>1년 무상 유지보수</li>
-            </ul>
-            <a href="#contact" class="btn btn-white">상담 신청</a>
-          </article>
-          <article class="price-card">
-            <h3>프리미엄</h3>
-            <p class="price-desc">규모가 있는 법인 · 병원</p>
-            <p class="price"><b>별도</b>견적</p>
-            <ul>
-              <li>페이지 수 제한 없음</li>
-              <li>블로그 · 칼럼 · 공지 게시판</li>
-              <li>영문 페이지</li>
-              <li>예약 시스템 연동</li>
-              <li>전담 관리자 배정</li>
-            </ul>
-            <a href="#contact" class="btn btn-outline">상담 신청</a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== About ===== -->
-    <section class="section about" id="about" data-page="about">
-      <div class="container about-grid">
-        <div class="about-photo">
-          <img src="assets/img/about-workspace.jpg" alt="창가 테이블 위에 노트북이 놓인 밝은 작업 공간" loading="lazy" width="1400" height="933">
-        </div>
-        <div class="about-copy">
-          <p class="eyebrow">About</p>
-          <h2>꾸밈보다 본질을,<br>플레인홈입니다.</h2>
-          <p>‘플레인(plain)’은 단순하고 정직하다는 뜻입니다. 전문가의 홈페이지에 필요한 것은 화려한 효과가 아니라, 고객이 믿고 연락할 수 있게 만드는 단정함이라고 생각합니다.</p>
-          <p>플레인홈은 꼭 필요한 정보만 또렷하게 보여 주고, 처음 방문한 고객이 망설임 없이 상담을 신청하도록 돕는 홈페이지를 만듭니다.</p>
-          <dl class="about-points">
-            <div><dt>정직한 견적</dt><dd>상담 후 추가 비용 없이 안내</dd></div>
-            <div><dt>빠른 응답</dt><dd>평일 기준 하루 안에 회신</dd></div>
-          </dl>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== 상담 유도 띠 (상담 신청 페이지 빼고 모든 페이지 끝에) ===== -->
-    <section class="cta-band" data-page="home work services pricing about">
+    <!-- ===== 상담 유도 띠 ===== -->
+    <section class="cta-band">
       <div class="container">
         <div class="cta-inner">
           <div>
@@ -365,110 +174,10 @@
             <p>상담은 무료입니다. 평일 기준 하루 안에 연락드립니다.</p>
           </div>
           <div class="cta-actions">
-            <a href="#contact" class="btn btn-primary">상담 신청하기</a>
+            <a href="contact.html" class="btn btn-primary">상담 신청하기</a>
             <a href="tel:010-0482-7315" class="btn btn-ghost">전화 010-0482-7315</a>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- ===== Contact ===== -->
-    <section class="contact" id="contact" data-page="contact">
-      <div class="container contact-inner">
-        <div class="contact-copy">
-          <p class="eyebrow">Contact</p>
-          <h2>지금 사무소의 홈페이지,<br>한 번 이야기 나눠 볼까요?</h2>
-          <p class="contact-lead">상담은 무료입니다. 문의를 남겨 주시면 평일 기준 하루 안에 연락드립니다.</p>
-          <div class="contact-actions">
-            <a href="tel:010-0482-7315" class="contact-item">
-              <span class="ci-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 5 5L14 13l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span>
-              <span class="ci-text"><span class="ci-label">전화 상담</span><span class="ci-value">010-0482-7315</span></span>
-              <span class="ci-arrow" aria-hidden="true">→</span>
-            </a>
-            <a href="#" class="contact-item" data-placeholder="kakao">
-              <span class="ci-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5c-5 0-9 3.1-9 7 0 2.4 1.5 4.5 3.9 5.8L6 20.5l4.2-2.4c.6.1 1.2.1 1.8.1 5 0 9-3.1 9-7s-4-6.7-9-6.7z"/></svg></span>
-              <span class="ci-text"><span class="ci-label">카카오톡 채널</span><span class="ci-value">@플레인홈</span></span>
-              <span class="ci-arrow" aria-hidden="true">→</span>
-            </a>
-            <a href="mailto:hello@plainhomeweb.com?subject=%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80%20%EC%83%81%EB%8B%B4%20%EB%AC%B8%EC%9D%98" class="contact-item">
-              <span class="ci-icon ci-mail"><svg class="i-mail" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.6" y="5" width="18.8" height="14" rx="3.6"/><path d="M3.9 7.7l6.8 4.8a2.2 2.2 0 0 0 2.6 0l6.8-4.8"/><path class="i-mail-fold" d="M4.2 17l5.4-4.2M19.8 17l-5.4-4.2"/></svg></span>
-              <span class="ci-text"><span class="ci-label">이메일</span><span class="ci-value">hello@plainhomeweb.com</span></span>
-              <span class="ci-arrow" aria-hidden="true">→</span>
-            </a>
-          </div>
-          <p class="contact-hours">상담 시간 평일 10:00 – 19:00 · 주말·공휴일은 문의 양식으로 남겨 주세요</p>
-        </div>
-
-        <form class="inquiry" id="inquiry-form" novalidate>
-          <h3>온라인 상담 신청</h3>
-          <p class="inq-sub"><span class="req">*</span> 표시는 꼭 입력해 주세요.</p>
-
-          <div class="inq-row">
-            <label class="inq-field">
-              <span>성함 · 사무소명 <span class="req">*</span></span>
-              <input type="text" name="name" required maxlength="60" autocomplete="name" placeholder="예) 김OO / OO법률사무소">
-            </label>
-            <label class="inq-field">
-              <span>연락처 <span class="req">*</span></span>
-              <input type="tel" name="phone" required maxlength="20" autocomplete="tel" inputmode="tel" placeholder="010-1234-5678">
-            </label>
-          </div>
-
-          <label class="inq-field">
-            <span>이메일</span>
-            <input type="email" name="email" maxlength="100" autocomplete="email" placeholder="답변을 이메일로 받고 싶으시면 적어 주세요">
-          </label>
-
-          <div class="inq-row">
-            <label class="inq-field">
-              <span>업종 <span class="req">*</span></span>
-              <select name="industry" required>
-                <option value="">선택해 주세요</option>
-                <option>법률사무소</option>
-                <option>세무 · 회계</option>
-                <option>병원 · 의원</option>
-                <option>기타 전문직</option>
-                <option>기타</option>
-              </select>
-            </label>
-            <label class="inq-field">
-              <span>관심 상품</span>
-              <select name="plan">
-                <option value="">아직 모르겠어요</option>
-                <option>베이직 (79만원부터)</option>
-                <option>스탠다드 (149만원부터)</option>
-                <option>프리미엄 (별도 견적)</option>
-              </select>
-            </label>
-          </div>
-
-          <label class="inq-field">
-            <span>문의 내용 <span class="req">*</span></span>
-            <textarea name="message" required maxlength="2000" rows="4" placeholder="지금 홈페이지가 있는지, 원하시는 일정이나 참고하고 싶은 사이트가 있다면 적어 주세요."></textarea>
-          </label>
-
-          <!-- 스팸 방지용: 사람에게는 보이지 않는 칸 -->
-          <input type="text" name="_honey" class="inq-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
-
-          <div class="inq-consent">
-            <label class="inq-check">
-              <input type="checkbox" name="consent" required>
-              <span>개인정보 수집 · 이용에 동의합니다. <span class="req">*</span></span>
-            </label>
-            <details>
-              <summary>내용 보기</summary>
-              <ul>
-                <li>수집 항목: 성함·사무소명, 연락처, 이메일(선택), 업종, 문의 내용</li>
-                <li>이용 목적: 상담 문의 확인 및 답변</li>
-                <li>보유 기간: 상담 완료 후 1년 (요청 시 즉시 파기)</li>
-                <li>동의를 거부하실 수 있으며, 이 경우 온라인 상담 신청이 어렵습니다.</li>
-              </ul>
-            </details>
-          </div>
-
-          <button type="submit" class="btn btn-primary inq-submit">상담 신청하기</button>
-          <p class="inq-status" role="status" aria-live="polite"></p>
-        </form>
       </div>
     </section>
   </main>
@@ -477,7 +186,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <a href="#top" class="logo logo-light" aria-label="플레인홈 홈으로">
+        <a href="index.html" class="logo logo-light" aria-label="플레인홈 홈으로">
           <svg class="logo-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
             <path d="M6 18 L20 6 L34 18 V34 H6 Z" />
             <path d="M6 21 H34" />

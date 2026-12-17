@@ -3,21 +3,39 @@
 전문직(법률·세무·의료)을 위한 홈페이지 제작 회사, 플레인홈의 회사 홈페이지입니다.
 
 - 주소(예정): plainhomeweb.com
-- 구성: 정적 사이트 (HTML · CSS · JS, 빌드 과정 없음)
+- 구성: 정적 사이트 (HTML · CSS · JS). 메뉴마다 페이지가 따로 있습니다.
 - 미리보기: `index.html`을 브라우저로 열면 됩니다.
 
 ## 폴더 구조
 
 ```
-index.html          메인 페이지 (한 페이지 구성)
+index.html          홈 (첫 화면 · 메뉴 바로가기 · 갤러리)
+work.html           작업사례
+services.html       서비스 · 진행 순서
+pricing.html        가격
+about.html          회사소개
+contact.html        상담 신청 (연락처 · 문의 양식)
+  ↑ 이 6개 파일은 _src에서 만들어지는 결과물입니다. 직접 고치지 마세요.
+_src/layout.html    모든 페이지 공통: 위쪽 메뉴, 아래쪽 푸터, 오른쪽 아래 연락 아이콘
+_src/pages/*.html   페이지별 내용 (맨 위 줄에 페이지 제목·설명)
+_src/build.js       페이지 만들기: node _src/build.js
 css/style.css       디자인 (색상 변수는 맨 위 :root에 모여 있음)
-js/main.js          메뉴 · 스크롤 효과
+js/main.js          메뉴 · 스크롤 효과 · 문의 양식
+pay/                온라인 결제 (토스페이먼츠)
 assets/             로고 아이콘, 사진
 work/               작업사례 샘플 사이트 (가상의 업체, 상단에 샘플 안내 띠)
   seoyun-law/       서윤 법률사무소
   baron-tax/        바른 세무회계
   hanul-clinic/     하늘 내과의원
 ```
+
+## 페이지 고치는 법
+
+1. 연락처나 메뉴처럼 모든 페이지에 나오는 내용은 `_src/layout.html`에서, 한 페이지에만 나오는 내용은 `_src/pages/페이지.html`에서 고칩니다.
+2. 이 폴더에서 `node _src/build.js`를 실행합니다. 6개 페이지와 `sitemap.xml`이 새로 만들어집니다.
+3. 커밋하고 푸시하면 사이트에 반영됩니다.
+
+예전 주소(`index.html#pricing` 등)로 들어오면 새 페이지(`pricing.html`)로 자동으로 옮겨 갑니다.
 
 ## 색상
 
@@ -82,8 +100,8 @@ https://sh103.github.io/plainhome/pay/?quote=PH-20261217-01&amount=819500&type=�
 
 지금은 `https://sh103.github.io/plainhome/` 주소 기준으로 적혀 있습니다.
 
-- `index.html` 위쪽: canonical, og:url, og:image, 회사 정보(JSON-LD) 주소
-- `sitemap.xml`: 주소
+- `_src/layout.html` 위쪽: og:image, 회사 정보(JSON-LD) 주소
+- `_src/build.js`의 `SITE_URL`: 바꾼 뒤 `node _src/build.js` 실행 (각 페이지 주소와 `sitemap.xml`이 함께 바뀜)
 - `404.html`: `/plainhome/` 로 시작하는 경로 → `/` 로
 
 링크 미리보기 이미지(`assets/og-image.png`, 1200×630)는 카카오톡·문자·SNS로 링크를 보낼 때 보입니다.

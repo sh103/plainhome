@@ -1,0 +1,100 @@
+<!-- {"title":"상담 신청","desc":"플레인홈 홈페이지 제작 무료 상담 신청. 전화·이메일·온라인 문의."} -->
+    <!-- ===== Contact ===== -->
+    <section class="contact" id="contact">
+      <div class="container contact-inner">
+        <div class="contact-copy">
+          <p class="eyebrow">Contact</p>
+          <h2>지금 사무소의 홈페이지,<br>한 번 이야기 나눠 볼까요?</h2>
+          <p class="contact-lead">상담은 무료입니다. 문의를 남겨 주시면 평일 기준 하루 안에 연락드립니다.</p>
+          <div class="contact-actions">
+            <a href="tel:010-0482-7315" class="contact-item">
+              <span class="ci-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 5 5L14 13l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span>
+              <span class="ci-text"><span class="ci-label">전화 상담</span><span class="ci-value">010-0482-7315</span></span>
+              <span class="ci-arrow" aria-hidden="true">→</span>
+            </a>
+            <a href="#" class="contact-item" data-placeholder="kakao">
+              <span class="ci-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5c-5 0-9 3.1-9 7 0 2.4 1.5 4.5 3.9 5.8L6 20.5l4.2-2.4c.6.1 1.2.1 1.8.1 5 0 9-3.1 9-7s-4-6.7-9-6.7z"/></svg></span>
+              <span class="ci-text"><span class="ci-label">카카오톡 채널</span><span class="ci-value">@플레인홈</span></span>
+              <span class="ci-arrow" aria-hidden="true">→</span>
+            </a>
+            <a href="mailto:hello@plainhomeweb.com?subject=%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80%20%EC%83%81%EB%8B%B4%20%EB%AC%B8%EC%9D%98" class="contact-item">
+              <span class="ci-icon ci-mail"><svg class="i-mail" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.6" y="5" width="18.8" height="14" rx="3.6"/><path d="M3.9 7.7l6.8 4.8a2.2 2.2 0 0 0 2.6 0l6.8-4.8"/><path class="i-mail-fold" d="M4.2 17l5.4-4.2M19.8 17l-5.4-4.2"/></svg></span>
+              <span class="ci-text"><span class="ci-label">이메일</span><span class="ci-value">hello@plainhomeweb.com</span></span>
+              <span class="ci-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+          <p class="contact-hours">상담 시간 평일 10:00 – 19:00 · 주말·공휴일은 문의 양식으로 남겨 주세요</p>
+        </div>
+
+        <form class="inquiry" id="inquiry-form" novalidate>
+          <h3>온라인 상담 신청</h3>
+          <p class="inq-sub"><span class="req">*</span> 표시는 꼭 입력해 주세요.</p>
+
+          <div class="inq-row">
+            <label class="inq-field">
+              <span>성함 · 사무소명 <span class="req">*</span></span>
+              <input type="text" name="name" required maxlength="60" autocomplete="name" placeholder="예) 김OO / OO법률사무소">
+            </label>
+            <label class="inq-field">
+              <span>연락처 <span class="req">*</span></span>
+              <input type="tel" name="phone" required maxlength="20" autocomplete="tel" inputmode="tel" placeholder="010-1234-5678">
+            </label>
+          </div>
+
+          <label class="inq-field">
+            <span>이메일</span>
+            <input type="email" name="email" maxlength="100" autocomplete="email" placeholder="답변을 이메일로 받고 싶으시면 적어 주세요">
+          </label>
+
+          <div class="inq-row">
+            <label class="inq-field">
+              <span>업종 <span class="req">*</span></span>
+              <select name="industry" required>
+                <option value="">선택해 주세요</option>
+                <option>법률사무소</option>
+                <option>세무 · 회계</option>
+                <option>병원 · 의원</option>
+                <option>기타 전문직</option>
+                <option>기타</option>
+              </select>
+            </label>
+            <label class="inq-field">
+              <span>관심 상품</span>
+              <select name="plan">
+                <option value="">아직 모르겠어요</option>
+                <option>베이직 (79만원부터)</option>
+                <option>스탠다드 (149만원부터)</option>
+                <option>프리미엄 (별도 견적)</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="inq-field">
+            <span>문의 내용 <span class="req">*</span></span>
+            <textarea name="message" required maxlength="2000" rows="4" placeholder="지금 홈페이지가 있는지, 원하시는 일정이나 참고하고 싶은 사이트가 있다면 적어 주세요."></textarea>
+          </label>
+
+          <!-- 스팸 방지용: 사람에게는 보이지 않는 칸 -->
+          <input type="text" name="_honey" class="inq-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <div class="inq-consent">
+            <label class="inq-check">
+              <input type="checkbox" name="consent" required>
+              <span>개인정보 수집 · 이용에 동의합니다. <span class="req">*</span></span>
+            </label>
+            <details>
+              <summary>내용 보기</summary>
+              <ul>
+                <li>수집 항목: 성함·사무소명, 연락처, 이메일(선택), 업종, 문의 내용</li>
+                <li>이용 목적: 상담 문의 확인 및 답변</li>
+                <li>보유 기간: 상담 완료 후 1년 (요청 시 즉시 파기)</li>
+                <li>동의를 거부하실 수 있으며, 이 경우 온라인 상담 신청이 어렵습니다.</li>
+              </ul>
+            </details>
+          </div>
+
+          <button type="submit" class="btn btn-primary inq-submit">상담 신청하기</button>
+          <p class="inq-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>

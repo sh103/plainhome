@@ -8,10 +8,11 @@
   // 스크롤하면 헤더에 배경을 깔아 아래 섹션 위에서도 메뉴가 잘 보이게 함
   // 첫 화면을 지나면 오른쪽 아래에 빠른 연락 아이콘(이메일·전화)을 보여 줌
   var quick = document.getElementById('quick-contact');
+  var isSub = document.body.classList.contains('sub-page');
   function onScroll() {
     // 홈이 아닌 페이지에서는 메뉴 배경을 항상 깔아 글자가 잘 보이게 함
-    header.classList.toggle('scrolled', window.scrollY > 24 || (currentPage && currentPage !== 'home'));
-    if (quick) quick.classList.toggle('show', window.scrollY > 600 || (currentPage && currentPage !== 'home' && currentPage !== 'contact'));
+    header.classList.toggle('scrolled', window.scrollY > 24 || isSub);
+    if (quick) quick.classList.toggle('show', window.scrollY > 600 || (isSub && !document.body.classList.contains('page-contact')));
   }
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
@@ -60,55 +61,11 @@
     });
   }
 
-  // ===== 메뉴별 페이지 전환 =====
-  // 메뉴를 누르면 긴 한 장을 내리는 대신 그 메뉴의 내용만 보여 줌.
-  // 주소 끝의 #work, #pricing 같은 표시로 페이지를 구분하므로 뒤로 가기도 그대로 됩니다.
-  var PAGE_TITLES = { home: '', work: '작업사례', services: '서비스', pricing: '가격', about: '회사소개', contact: '상담 신청' };
-  var baseTitle = document.title;
-  var pageSections = Array.prototype.slice.call(document.querySelectorAll('[data-page]'));
-  var navLinks = document.querySelectorAll('.main-nav a, .mobile-nav a:not(.btn)');
-  var currentPage = null;
-
-  function pagesOf(el) { return el.getAttribute('data-page').split(/\s+/); }
-
-  function pageForHash(hash) {
-    var id = hash.replace(/^#/, '');
-    if (!id || id === 'top') return { page: 'home', target: null };
-    var el = document.getElementById(id);
-    var sec = el && el.closest('[data-page]');
-    if (!sec) return { page: 'home', target: null };
-    var page = pagesOf(sec)[0];
-    return { page: page, target: el === sec || el.id === page ? null : el };
+  // 예전 주소(index.html#pricing 등)로 들어오면 새 페이지로 옮겨 줌
+  var OLD_HASH = { work: 'work.html', services: 'services.html', process: 'services.html', pricing: 'pricing.html', about: 'about.html', contact: 'contact.html' };
+  if (document.body.classList.contains('home') && OLD_HASH[location.hash.slice(1)]) {
+    location.replace(OLD_HASH[location.hash.slice(1)]);
   }
-
-  function showPage(hash, animate) {
-    var r = pageForHash(hash);
-    var first = true;
-    pageSections.forEach(function (sec) {
-      var on = pagesOf(sec).indexOf(r.page) > -1;
-      sec.classList.toggle('page-off', !on);
-      sec.classList.remove('page-first', 'page-enter');
-      if (on && first) { if (r.page !== 'home') sec.classList.add('page-first'); first = false; }
-      if (on && animate) { void sec.offsetWidth; sec.classList.add('page-enter'); }
-    });
-    navLinks.forEach(function (a) {
-      var h = a.getAttribute('href');
-      a.classList.toggle('active', h === '#' + r.page || (r.page === 'home' && h === '#top'));
-    });
-    document.title = PAGE_TITLES[r.page] ? PAGE_TITLES[r.page] + ' | 플레인홈 PLAINHOME' : baseTitle;
-    currentPage = r.page;
-    if (r.target) r.target.scrollIntoView({ behavior: 'instant', block: 'start' });
-    else window.scrollTo({ top: 0, behavior: 'instant' });
-    onScroll();
-  }
-
-  showPage(location.hash, false);
-  window.addEventListener('hashchange', function () { showPage(location.hash, true); });
-  // 이미 보고 있는 메뉴를 다시 누르면 맨 위로
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest('a[href^="#"]');
-    if (a && a.getAttribute('href') === (location.hash || '#top')) { e.preventDefault(); showPage(location.hash, false); }
-  });
 
   // ===== 온라인 상담 신청 =====
   // 문의를 받을 주소. FormSubmit(무료, 가입 없음)을 쓰면
