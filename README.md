@@ -121,7 +121,7 @@ https://sh103.github.io/plainhome/pay/?quote=PH-20261217-01&amount=819500&type=�
 
 ## 회원(고객) 정보 — Supabase
 
-- 프로젝트: `sh103's Project` (서울 지역, 무료 요금제)
+- 프로젝트: `plainhome` 조직의 `plainhome` 프로젝트 (서울 지역, 무료 요금제)
 - 표 설계도: `supabase/migrations/20261217000000_create_customers.sql` (이미 Supabase에 적용됨)
 - `customers` 표 순서: 아이디(이메일) · 이름 · 전화번호 · 사무소명 · 우편번호/주소/상세주소 · 약관/개인정보 동의 시각 · 마케팅 동의 · 가입일 · 수정일
 - 비밀번호는 표에 없습니다. Supabase 로그인 기능이 암호화해 따로 보관합니다.

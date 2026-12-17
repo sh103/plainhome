@@ -7,8 +7,8 @@
 (function () {
   'use strict';
 
-  var SUPABASE_URL = 'https://shybdshzgopjkwpmhpkc.supabase.co';
-  var SUPABASE_KEY = 'sb_publishable_Dea388N8UG_1mAmDxz6kKw_8PH_aSYr';
+  var SUPABASE_URL = 'https://yajzocyvoposisoxibhn.supabase.co';
+  var SUPABASE_KEY = 'sb_publishable_fW7Pn42yusb_WpBIOtmEmw_-Z0FvfW_';
 
   // 이 폴더 주소 (메일 속 링크가 돌아올 곳). Supabase의 Redirect URLs에 등록돼 있어야 합니다.
   var BASE = new URL('.', location.href).href;

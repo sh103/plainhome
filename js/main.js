@@ -8,7 +8,7 @@
   // 로그인돼 있으면 메뉴의 "로그인"을 "내 정보"로 바꿈
   // (Supabase가 브라우저에 남겨 두는 로그인 기록이 있는지만 확인)
   try {
-    if (localStorage.getItem('sb-shybdshzgopjkwpmhpkc-auth-token')) {
+    if (localStorage.getItem('sb-yajzocyvoposisoxibhn-auth-token')) {
       document.querySelectorAll('[data-auth-link]').forEach(function (a) {
         a.textContent = '내 정보';
         a.href = 'mypage.html';
