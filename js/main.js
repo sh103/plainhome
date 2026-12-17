@@ -5,6 +5,17 @@
   var toggle = document.querySelector('.menu-toggle');
   var mobileNav = document.getElementById('mobile-nav');
 
+  // 로그인돼 있으면 메뉴의 "로그인"을 "내 정보"로 바꿈
+  // (Supabase가 브라우저에 남겨 두는 로그인 기록이 있는지만 확인)
+  try {
+    if (localStorage.getItem('sb-shybdshzgopjkwpmhpkc-auth-token')) {
+      document.querySelectorAll('[data-auth-link]').forEach(function (a) {
+        a.textContent = '내 정보';
+        a.href = 'mypage.html';
+      });
+    }
+  } catch (e) { /* 저장소를 못 쓰는 브라우저는 그대로 둠 */ }
+
   // 스크롤하면 헤더에 배경을 깔아 아래 섹션 위에서도 메뉴가 잘 보이게 함
   // 첫 화면을 지나면 오른쪽 아래에 빠른 연락 아이콘(이메일·전화)을 보여 줌
   var quick = document.getElementById('quick-contact');

@@ -1,0 +1,42 @@
+<!-- {"title":"로그인","desc":"플레인홈 회원 로그인."} -->
+    <section class="auth" data-auth>
+      <div class="container auth-wrap auth-narrow">
+        <div class="auth-head">
+          <p class="eyebrow">Login</p>
+          <h1>로그인</h1>
+          <p>아직 회원이 아니신가요? <a href="signup.html">회원가입</a></p>
+        </div>
+
+        <form class="inquiry auth-card" id="login-form" novalidate>
+          <label class="inq-field">
+            <span>아이디 (이메일)</span>
+            <input type="email" name="email" required maxlength="100" autocomplete="email" placeholder="example@email.com">
+          </label>
+          <label class="inq-field">
+            <span>비밀번호</span>
+            <input type="password" name="password" required maxlength="72" autocomplete="current-password">
+          </label>
+          <button type="submit" class="btn btn-primary inq-submit">로그인</button>
+          <p class="inq-status" role="status" aria-live="polite"></p>
+          <button type="button" class="btn btn-ghost btn-sm auth-resend" id="resend-btn" hidden>인증 메일 다시 받기</button>
+          <div class="auth-links">
+            <button type="button" class="link-btn" id="show-reset">비밀번호를 잊으셨나요?</button>
+            <a href="signup.html">회원가입</a>
+          </div>
+        </form>
+
+        <form class="inquiry auth-card auth-sub" id="reset-form" novalidate hidden>
+          <h2>비밀번호 찾기</h2>
+          <p class="inq-sub">가입한 이메일로 비밀번호를 다시 정하는 링크를 보내 드려요.</p>
+          <label class="inq-field">
+            <span>아이디 (이메일)</span>
+            <input type="email" name="email" required maxlength="100" autocomplete="email">
+          </label>
+          <button type="submit" class="btn btn-outline inq-submit">재설정 메일 받기</button>
+          <p class="inq-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" defer></script>
+    <script src="js/auth.js" defer></script>

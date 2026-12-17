@@ -1,0 +1,98 @@
+<!-- {"title":"회원가입","desc":"플레인홈 회원가입. 상담·계약 진행 상황과 내 정보를 한곳에서 확인하세요."} -->
+    <section class="auth" data-auth>
+      <div class="container auth-wrap">
+        <div class="auth-head">
+          <p class="eyebrow">Sign up</p>
+          <h1>회원가입</h1>
+          <p>이미 회원이신가요? <a href="login.html">로그인</a></p>
+        </div>
+
+        <form class="inquiry auth-card" id="signup-form" novalidate>
+          <p class="inq-sub"><span class="req">*</span> 표시는 꼭 입력해 주세요.</p>
+
+          <label class="inq-field">
+            <span>아이디 (이메일) <span class="req">*</span></span>
+            <input type="email" name="email" required maxlength="100" autocomplete="email" placeholder="example@email.com">
+          </label>
+          <div class="inq-row">
+            <label class="inq-field">
+              <span>비밀번호 <span class="req">*</span></span>
+              <input type="password" name="password" required minlength="8" maxlength="72" autocomplete="new-password" placeholder="영문+숫자 8자 이상">
+            </label>
+            <label class="inq-field">
+              <span>비밀번호 확인 <span class="req">*</span></span>
+              <input type="password" name="password2" required maxlength="72" autocomplete="new-password" placeholder="한 번 더 입력">
+            </label>
+          </div>
+          <div class="inq-row">
+            <label class="inq-field">
+              <span>이름 <span class="req">*</span></span>
+              <input type="text" name="name" required maxlength="50" autocomplete="name" placeholder="홍길동">
+            </label>
+            <label class="inq-field">
+              <span>전화번호 <span class="req">*</span></span>
+              <input type="tel" name="phone" required maxlength="20" autocomplete="tel" inputmode="tel" placeholder="010-1234-5678">
+            </label>
+          </div>
+          <label class="inq-field">
+            <span>사무소 · 회사명</span>
+            <input type="text" name="company_name" maxlength="100" autocomplete="organization" placeholder="예) OO법률사무소">
+          </label>
+
+          <div class="inq-field">
+            <span>주소</span>
+            <div class="addr-row">
+              <label class="inq-field"><input type="text" name="postcode" maxlength="5" inputmode="numeric" autocomplete="postal-code" placeholder="우편번호" aria-label="우편번호"></label>
+              <button type="button" class="btn btn-ghost btn-sm" id="addr-search">주소 검색</button>
+            </div>
+            <label class="inq-field"><input type="text" name="address" maxlength="200" autocomplete="address-line1" placeholder="주소" aria-label="주소"></label>
+            <label class="inq-field"><input type="text" name="address_detail" maxlength="100" autocomplete="address-line2" placeholder="상세 주소 (동·호수 등)" aria-label="상세 주소"></label>
+          </div>
+
+          <div class="consent-box">
+            <label class="inq-check consent-all">
+              <input type="checkbox" name="agree_all">
+              <span>아래 약관에 모두 동의합니다.</span>
+            </label>
+            <label class="inq-check">
+              <input type="checkbox" name="terms" required>
+              <span><span class="req">[필수]</span> 이용약관 동의</span>
+              <a href="terms.html" target="_blank" class="consent-view">보기</a>
+            </label>
+            <label class="inq-check">
+              <input type="checkbox" name="privacy" required>
+              <span><span class="req">[필수]</span> 개인정보 수집 · 이용 동의</span>
+              <a href="privacy.html" target="_blank" class="consent-view">보기</a>
+            </label>
+            <details>
+              <summary>수집 · 이용 내용 요약</summary>
+              <ul>
+                <li>수집 항목: (필수) 이메일, 비밀번호, 이름, 전화번호 / (선택) 사무소·회사명, 주소</li>
+                <li>이용 목적: 회원 확인, 상담 · 계약 · 결제 안내</li>
+                <li>보유 기간: 회원 탈퇴 시까지 (법으로 보관해야 하는 기록은 정해진 기간 동안)</li>
+                <li>동의를 거부하실 수 있으며, 이 경우 회원가입이 어렵습니다.</li>
+              </ul>
+            </details>
+            <label class="inq-check">
+              <input type="checkbox" name="marketing">
+              <span>[선택] 새 소식 · 이벤트를 이메일 · 문자로 받기</span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-primary inq-submit">가입하기</button>
+          <p class="inq-status" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="inquiry auth-card auth-done" id="signup-done" hidden>
+          <div class="done-icon" aria-hidden="true">✉</div>
+          <h2>인증 메일을 보냈어요</h2>
+          <p><b id="signup-email"></b> 으로 보낸 메일의 <b>"메일 인증"</b> 버튼을 누르면 가입이 끝나요.</p>
+          <p class="muted">메일이 안 보이면 스팸함도 확인해 주세요.</p>
+          <a href="login.html" class="btn btn-primary">로그인 화면으로</a>
+        </div>
+      </div>
+    </section>
+
+    <script src="https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" defer></script>
+    <script src="js/auth.js" defer></script>

@@ -126,3 +126,24 @@ https://sh103.github.io/plainhome/pay/?quote=PH-20261217-01&amount=819500&type=�
 - `customers` 표 순서: 아이디(이메일) · 이름 · 전화번호 · 사무소명 · 우편번호/주소/상세주소 · 약관/개인정보 동의 시각 · 마케팅 동의 · 가입일 · 수정일
 - 비밀번호는 표에 없습니다. Supabase 로그인 기능이 암호화해 따로 보관합니다.
 - 고객은 자기 정보만 보고 고칠 수 있고, 아이디·동의 시각·가입일은 고칠 수 없습니다.
+
+### 회원 화면
+
+- `signup.html` 회원가입 · `login.html` 로그인(비밀번호 찾기 포함) · `mypage.html` 내 정보(정보 수정 · 비밀번호 변경 · 로그아웃)
+- `privacy.html` 개인정보처리방침 · `terms.html` 이용약관 (회원을 받으려면 꼭 있어야 하는 페이지, 푸터에 연결)
+- 코드: `js/auth.js` (Supabase 주소와 공개용 키가 들어 있음. service_role/secret 키는 절대 넣지 말 것)
+- 회원 탈퇴는 아직 화면에서 못 합니다. 요청이 오면 Supabase → Authentication → Users에서 그 회원을 지우면 고객 정보도 함께 지워집니다.
+
+### Supabase에서 한 번 해 둘 설정 (Authentication → URL Configuration)
+
+- **Site URL**: `https://sh103.github.io/plainhome/`
+- **Redirect URLs**에 추가: `https://sh103.github.io/plainhome/**`
+- 이걸 안 하면 인증 메일·비밀번호 재설정 메일의 링크가 엉뚱한 주소(localhost)로 갑니다.
+- 도메인을 사면 그 주소도 똑같이 추가하세요.
+
+### 실제 고객을 받기 전에
+
+- Supabase 기본 메일 발송은 시간당 몇 통으로 제한됩니다. 실제 운영 전에는 메일 발송 서비스(SMTP, 예: Resend)를 연결하세요.
+  (Authentication → Emails → SMTP Settings)
+- 인증 메일 문구는 Authentication → Emails → Templates에서 한국어로 바꿀 수 있습니다.
+- 개인정보처리방침 · 이용약관은 기본 틀입니다. 실제 사업자 정보로 바꾸고, 가능하면 전문가 검토를 받으세요.
