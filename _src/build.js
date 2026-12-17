@@ -15,7 +15,7 @@ const ROOT = path.join(__dirname, '..');
 const SITE_URL = 'https://sh103.github.io/plainhome/';
 const BASE_TITLE = '플레인홈 PLAINHOME | 전문직을 위한 홈페이지 제작';
 const BASE_DESC = '법률·세무·의료 전문가를 위한 단정하고 품격 있는 홈페이지. 플레인홈이 상담부터 제작, 관리까지 함께합니다.';
-const ORDER = ['index', 'work', 'services', 'pricing', 'about', 'contact'];
+const ORDER = ['index', 'work', 'services', 'pricing', 'about', 'location', 'contact'];
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const layout = fs.readFileSync(path.join(__dirname, 'layout.html'), 'utf8').replace(/\r\n/g, '\n');
