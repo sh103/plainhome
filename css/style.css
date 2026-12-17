@@ -399,10 +399,49 @@ p { margin: 0; }
   color: var(--text-light);
   padding: 110px 0;
 }
-.contact-inner { display: grid; grid-template-columns: 1.1fr 1fr; gap: 60px; align-items: center; }
+.contact-inner { display: grid; grid-template-columns: 1fr 1.05fr; gap: 64px; align-items: start; }
 .contact h2 { font-size: clamp(28px, 3.2vw, 38px); color: #fff; margin-bottom: 16px; }
-.contact-copy p:last-child { opacity: .78; font-size: 17px; }
+.contact-lead { opacity: .78; font-size: 17px; margin-bottom: 36px; }
+.contact-hours { margin-top: 18px; font-size: 14px; opacity: .6; }
 .contact-actions { display: grid; gap: 14px; }
+
+/* Inquiry form */
+.inquiry {
+  background: var(--cream); color: var(--ink);
+  border-radius: 14px; padding: 40px 38px 34px;
+  box-shadow: var(--shadow-lg);
+}
+.inquiry h3 { font-size: 22px; margin-bottom: 4px; }
+.inq-sub { font-size: 13px; color: var(--muted); margin-bottom: 24px; }
+.req { color: var(--brass); font-weight: 700; }
+.inq-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.inq-field { display: block; margin-bottom: 16px; }
+.inq-field > span { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+.inq-field input, .inq-field select, .inq-field textarea {
+  width: 100%; font: inherit; font-size: 15px; color: var(--ink);
+  background: #fff; border: 1px solid rgba(22, 33, 58, 0.18); border-radius: 8px;
+  padding: 12px 14px; transition: border-color .2s, box-shadow .2s;
+}
+.inq-field textarea { resize: vertical; min-height: 110px; line-height: 1.6; }
+.inq-field input::placeholder, .inq-field textarea::placeholder { color: #9AA0AC; }
+.inq-field input:focus, .inq-field select:focus, .inq-field textarea:focus {
+  outline: none; border-color: var(--brass); box-shadow: 0 0 0 3px rgba(168, 124, 52, 0.18);
+}
+.inq-field.invalid input, .inq-field.invalid select, .inq-field.invalid textarea { border-color: #C0392B; }
+.inq-honey { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.inq-consent { margin: 6px 0 22px; font-size: 14px; }
+.inq-check { display: flex; align-items: center; gap: 10px; cursor: pointer; font-weight: 600; }
+.inq-check input { width: 18px; height: 18px; accent-color: var(--navy); flex: none; }
+.inq-consent.invalid .inq-check { color: #C0392B; }
+.inq-consent details { margin: 8px 0 0 28px; color: var(--muted); }
+.inq-consent summary { cursor: pointer; font-size: 13px; text-decoration: underline; width: fit-content; }
+.inq-consent ul { margin: 8px 0 0; padding-left: 18px; font-size: 13px; line-height: 1.7; }
+.inq-submit { width: 100%; font-size: 16px; padding: 16px; border: 0; cursor: pointer; }
+.inq-submit:disabled { opacity: .6; cursor: wait; transform: none; }
+.inq-status { margin-top: 14px; font-size: 14px; line-height: 1.6; min-height: 1em; }
+.inq-status.ok { color: #1E6B48; font-weight: 600; }
+.inq-status.err { color: #C0392B; }
+.inq-status.info { color: var(--muted); }
 .contact-item {
   display: flex; justify-content: space-between; align-items: center;
   padding: 22px 26px; border: 1px solid var(--line-light); border-radius: 10px;
@@ -486,5 +525,7 @@ p { margin: 0; }
   .phone { width: 104px; height: 206px; }
   .hero-actions .btn { flex: 1; }
   .ci-value { font-size: 16px; }
+  .inquiry { padding: 30px 22px 26px; }
+  .inq-row { grid-template-columns: 1fr; gap: 0; }
   .contact-item { padding: 18px 20px; }
 }
