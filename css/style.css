@@ -204,27 +204,27 @@ p { margin: 0; }
 .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
 
 /* 오른쪽: 아치형 사진 + 샘플 화면 */
-.hero-visual { position: relative; height: 540px; }
+.hero-visual { position: relative; height: 560px; }
 .art-frame {
-  position: absolute; right: 0; top: 0; bottom: 40px; width: 62%;
+  position: absolute; right: 4%; top: 0; bottom: 30px; width: 68%;
   border-radius: 240px 240px 28px 28px; overflow: hidden;
   box-shadow: var(--shadow-lg);
 }
 .art-frame img { width: 100%; height: 100%; object-fit: cover; }
 .art-frame::after { /* 사진 아래쪽을 살짝 밝게 */
   content: ""; position: absolute; inset: 0;
-  background: linear-gradient(180deg, transparent 55%, rgba(255, 255, 255, 0.25) 100%);
+  background: linear-gradient(180deg, transparent 60%, rgba(255, 255, 255, 0.18) 100%);
 }
 .art-ring { /* 사진 뒤 얇은 원 장식 */
   position: absolute; right: -40px; top: -30px; width: 220px; height: 220px;
   border: 1px solid rgba(43, 123, 242, 0.25); border-radius: 50%;
 }
-.hero-visual .mock { position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 76%; z-index: 1; }
+.hero-visual .mock { position: absolute; left: -4%; bottom: 0; width: 58%; z-index: 1; }
 .hero-visual .browser { box-shadow: var(--shadow-lg); }
 /* 휴대폰은 주인공이 아니므로 반투명하게 */
 .hero-visual .phone {
-  position: absolute; right: 0; bottom: 0; z-index: 2;
-  width: 168px; height: 330px;
+  position: absolute; right: -2%; bottom: -14px; z-index: 2;
+  width: 128px; height: 252px;
   opacity: .6;
   backdrop-filter: blur(6px);
   transform: rotate(4deg);
@@ -267,26 +267,26 @@ p { margin: 0; }
 .browser-body { padding: 0 0 16px; }
 .mini-nav {
   display: flex; justify-content: space-between; align-items: center;
-  padding: 14px 20px; font-size: 14px;
+  padding: 12px 16px; font-size: 13px;
 }
 .mini-nav em {
   font-style: normal; font-size: 11px; font-weight: 600;
   padding: 5px 12px; border-radius: 4px; background: #1D2945; color: #fff;
 }
 .mini-hero {
-  margin: 0 20px; border-radius: 8px; padding: 26px 24px; color: #fff;
-  min-height: 160px; display: flex; flex-direction: column; justify-content: flex-end;
+  margin: 0 16px; border-radius: 8px; padding: 20px 18px; color: #fff;
+  min-height: 118px; display: flex; flex-direction: column; justify-content: flex-end;
 }
 .mini-hero small { font-size: 11px; opacity: .75; margin-bottom: 6px; }
-.mini-hero strong { font-size: 21px; line-height: 1.35; letter-spacing: -0.02em; }
+.mini-hero strong { font-size: 17px; line-height: 1.35; letter-spacing: -0.02em; }
 .mini-hero.law { background: linear-gradient(135deg, #1D2945, #3D4C70); }
-.mini-hero.sm { margin: 0; min-height: 130px; padding: 14px; }
-.mini-hero.sm strong { font-size: 15px; }
+.mini-hero.sm { margin: 0; min-height: 98px; padding: 12px; }
+.mini-hero.sm strong { font-size: 12px; }
 .mini-cards {
   display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
-  margin: 12px 20px 0;
+  margin: 10px 16px 0;
 }
-.mini-cards div { height: 54px; border-radius: 4px; background: #F0F3F8; }
+.mini-cards div { height: 40px; border-radius: 4px; background: #F0F3F8; }
 
 .phone {
   width: 128px; height: 250px; background: #fff;
@@ -295,10 +295,10 @@ p { margin: 0; }
   overflow: hidden; color: var(--ink);
 }
 .phone-notch { width: 40px; height: 5px; border-radius: 3px; background: #1B2638; margin: -8px auto 10px; }
-.phone-lines i { display: block; height: 9px; border-radius: 3px; background: #E6EBF2; margin-top: 10px; }
+.phone-lines i { display: block; height: 7px; border-radius: 3px; background: #E6EBF2; margin-top: 8px; }
 .phone-btn {
-  margin-top: 20px; font-size: 12px; font-weight: 700; text-align: center;
-  background: var(--coral); color: #fff; border-radius: 6px; padding: 9px 0;
+  margin-top: 14px; font-size: 10px; font-weight: 700; text-align: center;
+  background: var(--coral); color: #fff; border-radius: 6px; padding: 7px 0;
 }
 
 /* ---------- Sections ---------- */
@@ -609,7 +609,7 @@ p { margin: 0; }
 .hero-visual .mock { animation: floatMock 7s ease-in-out infinite; }
 .hero-visual .phone { animation: floatPhone 6s ease-in-out infinite; }
 @keyframes floatY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
-@keyframes floatMock { 0%, 100% { transform: translateY(-50%); } 50% { transform: translateY(calc(-50% - 8px)); } }
+@keyframes floatMock { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
 @keyframes floatPhone { 0%, 100% { transform: rotate(4deg) translateY(0); } 50% { transform: rotate(2.5deg) translateY(-12px); } }
 
 /* 사진 뒤 원이 천천히 돌고, 작은 코랄 점이 궤도를 따라감 */
@@ -699,9 +699,9 @@ p { margin: 0; }
 @media (max-width: 520px) {
   .service-grid, .process-list { grid-template-columns: 1fr; }
   .hero-visual { height: 340px; }
-  .art-frame { width: 70%; bottom: 24px; border-radius: 160px 160px 22px 22px; }
-  .hero-visual .mock { width: 86%; }
-  .hero-visual .phone { width: 108px; height: 212px; padding: 12px 7px 8px; border-width: 5px; }
+  .art-frame { width: 72%; right: 6%; bottom: 20px; border-radius: 160px 160px 22px 22px; }
+  .hero-visual .mock { width: 64%; left: 0; }
+  .hero-visual .phone { width: 86px; height: 170px; right: 0; padding: 10px 6px 6px; border-width: 4px; }
   .mini-hero { min-height: 110px; padding: 16px; margin: 0 14px; }
   .mini-hero strong { font-size: 16px; }
   .mini-hero.sm { min-height: 84px; padding: 10px; }
