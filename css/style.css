@@ -215,9 +215,9 @@ p { margin: 0; }
   content: ""; position: absolute; inset: 0;
   background: linear-gradient(180deg, transparent 60%, rgba(255, 255, 255, 0.18) 100%);
 }
-.art-ring { /* 사진 뒤 얇은 원 장식 */
-  position: absolute; right: -40px; top: -30px; width: 220px; height: 220px;
-  border: 1px solid rgba(43, 123, 242, 0.25); border-radius: 50%;
+.art-ring { /* 사진 오른쪽 위에 살짝 걸친 원: 왼쪽 아래 샘플 화면과 대각선으로 균형 */
+  position: absolute; right: -14%; top: 30px; width: 180px; height: 180px; z-index: 1;
+  border: 1.5px solid rgba(242, 121, 90, 0.45); border-radius: 50%;
 }
 /* 샘플 화면은 사진 왼쪽 아래 모서리에만 살짝 걸치고, 유리처럼 반투명하게 */
 .hero-visual .mock { position: absolute; left: -7%; bottom: -26px; width: 50%; z-index: 1; }
@@ -279,7 +279,7 @@ p { margin: 0; }
 }
 .mini-nav em {
   font-style: normal; font-size: 11px; font-weight: 600;
-  padding: 5px 12px; border-radius: 999px; background: var(--coral); color: #fff;
+  padding: 5px 12px; border-radius: 999px; background: var(--ink); color: #fff;
 }
 .mini-hero {
   margin: 0 16px; border-radius: 8px; padding: 20px 18px; color: #fff;
@@ -287,7 +287,7 @@ p { margin: 0; }
 }
 .mini-hero small { font-size: 11px; opacity: .9; margin-bottom: 6px; }
 .mini-hero strong { font-size: 17px; line-height: 1.35; letter-spacing: -0.02em; }
-.mini-hero.law { background: linear-gradient(135deg, #3E9BFF 0%, #6CC8F4 100%); }
+.mini-hero.law { background: linear-gradient(135deg, #F2795A 0%, #F9A877 100%); }
 .mini-hero.sm { margin: 0; min-height: 98px; padding: 12px; }
 .mini-hero.sm strong { font-size: 12px; }
 .mini-cards {
@@ -306,7 +306,7 @@ p { margin: 0; }
 .phone-lines i { display: block; height: 7px; border-radius: 3px; background: #E6EBF2; margin-top: 8px; }
 .phone-btn {
   margin-top: 14px; font-size: 10px; font-weight: 700; text-align: center;
-  background: var(--coral); color: #fff; border-radius: 6px; padding: 7px 0;
+  background: var(--ink); color: #fff; border-radius: 6px; padding: 7px 0;
 }
 
 /* ---------- Sections ---------- */
@@ -707,6 +707,8 @@ p { margin: 0; }
 @media (max-width: 520px) {
   .service-grid, .process-list { grid-template-columns: 1fr; }
   .hero-visual { height: 360px; margin-bottom: 20px; }
+  .art-ring { width: 110px; height: 110px; right: -4%; top: 18px; }
+  .art-ring::after { top: 8px; width: 8px; height: 8px; margin-left: -4px; }
   .art-frame { width: 64%; right: 14%; bottom: 60px; border-radius: 160px 160px 22px 22px; }
   .hero-visual .mock { width: 52%; left: -2%; bottom: -24px; }
   .hero-visual .phone { width: 80px; height: 158px; right: 0; bottom: 30px; padding: 10px 6px 6px; border-width: 4px; }
