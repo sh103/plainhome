@@ -40,3 +40,13 @@ work/               작업사례 샘플 사이트 (가상의 업체, 상단에 �
 Unsplash 무료 라이선스 사진 (상업적 사용 가능)
 - `assets/img/hero-office.jpg` — photo-1497366216548-37526070297c
 - `assets/img/about-workspace.jpg` — photo-1497215728101-856f4ea42174
+
+## 도메인(plainhomeweb.com) 연결할 때 바꿀 곳
+
+지금은 `https://sh103.github.io/plainhome/` 주소 기준으로 적혀 있습니다.
+
+- `index.html` 위쪽: canonical, og:url, og:image, 회사 정보(JSON-LD) 주소
+- `sitemap.xml`: 주소
+- `404.html`: `/plainhome/` 로 시작하는 경로 → `/` 로
+
+링크 미리보기 이미지(`assets/og-image.png`, 1200×630)는 카카오톡·문자·SNS로 링크를 보낼 때 보입니다.
