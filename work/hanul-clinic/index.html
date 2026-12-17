@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[샘플] 하늘 내과의원 | 플레인홈 디자인 샘플</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="../sample-banner.css">
+  <style>
+    :root{--blue:#2F6496;--blue-d:#234B72;--sky:#EAF3FA;--sky2:#D3E6F4;--white:#fff;--ink:#1B2B3A;--muted:#5B6B7A;--coral:#E8795B}
+    *,*::before,*::after{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:"Pretendard","Malgun Gothic",sans-serif;color:var(--ink);background:var(--white);line-height:1.7;word-break:keep-all}
+    a{color:inherit;text-decoration:none}
+    h1,h2,h3{margin:0;line-height:1.3;letter-spacing:-0.03em}
+    p{margin:0}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 32px}
+
+    .topbar{background:var(--blue-d);color:#E3EEF7;font-size:14px}
+    .topbar .wrap{display:flex;gap:28px;align-items:center;height:42px;flex-wrap:wrap}
+    .topbar b{color:#fff}
+    .topbar .now{margin-left:auto;display:flex;align-items:center;gap:8px;font-weight:600}
+    .topbar .now i{width:8px;height:8px;border-radius:50%;background:#7EE0A1;box-shadow:0 0 0 3px rgba(126,224,161,.25)}
+
+    header{background:#fff;border-bottom:1px solid #E5EDF3}
+    .nav{display:flex;align-items:center;height:74px;gap:48px}
+    .brand{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:800;color:var(--blue-d)}
+    .brand svg{width:30px;height:30px}
+    .menu{display:flex;gap:32px;font-size:15px;color:var(--muted)}
+    .nav .cta{margin-left:auto;background:var(--coral);color:#fff;font-weight:700;font-size:14px;padding:11px 20px;border-radius:30px}
+
+    .hero{background:linear-gradient(160deg,var(--sky) 0%,var(--sky2) 100%);position:relative;overflow:hidden}
+    .hero::after{content:"";position:absolute;right:-80px;bottom:-160px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.9),rgba(255,255,255,0) 70%)}
+    .hero .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center;padding-top:84px;padding-bottom:84px;position:relative;z-index:1}
+    .hero .kicker{font-size:15px;font-weight:700;color:var(--blue);margin-bottom:14px}
+    .hero h1{font-size:clamp(34px,4.6vw,50px);font-weight:800;color:var(--blue-d);margin-bottom:18px}
+    .hero p{font-size:18px;color:var(--muted);margin-bottom:32px}
+    .btns{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{display:inline-block;padding:15px 28px;border-radius:30px;font-weight:700;font-size:15px}
+    .btn-c{background:var(--coral);color:#fff}
+    .btn-b{background:#fff;color:var(--blue-d)}
+
+    .hours-card{background:#fff;border-radius:20px;padding:30px 30px 26px;box-shadow:0 24px 50px rgba(35,75,114,.14)}
+    .hours-card h3{font-size:19px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center}
+    .hours-card h3 small{font-size:13px;color:var(--muted);font-weight:500}
+    .hours{width:100%;border-collapse:collapse;font-size:15px}
+    .hours td{padding:11px 0;border-bottom:1px solid #EEF3F7}
+    .hours td:last-child{text-align:right;font-weight:600}
+    .hours tr.today td{color:var(--blue);font-weight:700}
+    .hours tr.off td:last-child{color:var(--coral)}
+    .hours-card .lunch{margin-top:14px;font-size:13px;color:var(--muted);background:var(--sky);border-radius:10px;padding:10px 14px}
+
+    section{padding:96px 0}
+    .head{text-align:center;max-width:600px;margin:0 auto 50px}
+    .head .kicker{font-size:14px;font-weight:700;color:var(--blue);margin-bottom:10px}
+    .head h2{font-size:clamp(28px,3.2vw,36px);font-weight:800;margin-bottom:12px}
+    .head p{color:var(--muted)}
+
+    .depts{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+    .dept{background:var(--sky);border-radius:18px;padding:30px 24px;transition:transform .2s}
+    .dept:hover{transform:translateY(-4px)}
+    .dept .ic{width:52px;height:52px;border-radius:14px;background:#fff;display:grid;place-items:center;margin-bottom:18px}
+    .dept .ic svg{width:26px;height:26px;stroke:var(--blue);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .dept h3{font-size:19px;margin-bottom:8px}
+    .dept p{font-size:14px;color:var(--muted)}
+
+    .doctor{background:var(--blue-d);color:#E3EEF7}
+    .doctor .wrap{display:grid;grid-template-columns:320px 1fr;gap:56px;align-items:center}
+    .portrait{height:380px;border-radius:24px;background:linear-gradient(160deg,#3B76AD,#1C3E60);display:grid;place-items:center;color:rgba(255,255,255,.85);font-size:15px;text-align:center}
+    .portrait span{display:block;font-size:56px;font-weight:800;color:#fff;margin-bottom:6px}
+    .doctor .kicker{font-size:14px;font-weight:700;color:#9CCBF0;margin-bottom:10px}
+    .doctor h2{font-size:clamp(26px,3vw,34px);color:#fff;margin-bottom:18px}
+    .doctor blockquote{margin:0 0 26px;font-size:18px;line-height:1.7;color:#fff;border-left:3px solid var(--coral);padding-left:18px}
+    .doctor ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px 24px;font-size:15px}
+    .doctor li::before{content:"· ";color:#9CCBF0}
+
+    .visit .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:40px}
+    .map{border-radius:20px;min-height:300px;background:
+      linear-gradient(90deg,transparent 48%,#fff 48% 52%,transparent 52%),
+      linear-gradient(0deg,transparent 58%,#fff 58% 61%,transparent 61%),
+      repeating-linear-gradient(0deg,#E1ECF5 0 1px,transparent 1px 34px),
+      repeating-linear-gradient(90deg,#E1ECF5 0 1px,transparent 1px 34px),var(--sky);
+      position:relative}
+    .map .pin{position:absolute;left:50%;top:59%;transform:translate(-50%,-100%);background:var(--coral);color:#fff;font-weight:700;font-size:13px;padding:8px 14px;border-radius:20px;box-shadow:0 8px 18px rgba(232,121,91,.4)}
+    .visit-info h2{font-size:clamp(26px,3vw,32px);font-weight:800;margin:8px 0 22px}
+    .visit-info dl{margin:0;display:grid;gap:16px}
+    .visit-info dt{font-size:13px;font-weight:700;color:var(--blue)}
+    .visit-info dd{margin:2px 0 0;font-size:16px}
+    .visit-info .tel{display:inline-block;margin-top:24px;font-size:26px;font-weight:800;color:var(--blue-d)}
+
+    footer{background:#16324D;color:rgba(227,238,247,.55);font-size:13px;padding:30px 0}
+
+    .callbar{display:none}
+    @media (max-width:900px){
+      .menu{display:none}
+      .hero .wrap,.doctor .wrap,.visit .wrap{grid-template-columns:1fr}
+      .depts{grid-template-columns:1fr 1fr}
+      section{padding:72px 0}
+      .portrait{height:240px}
+      .topbar .now{margin-left:0}
+      .callbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;box-shadow:0 -6px 20px rgba(0,0,0,.08)}
+      .callbar a{flex:1;text-align:center;padding:15px 0;font-weight:700}
+      .callbar a:first-child{background:var(--blue-d);color:#fff}
+      .callbar a:last-child{background:var(--coral);color:#fff}
+      body{padding-bottom:54px}
+    }
+    @media (max-width:560px){
+      .wrap{padding:0 20px}
+      .depts{grid-template-columns:1fr}
+      .doctor ul{grid-template-columns:1fr}
+      .topbar .wrap{height:auto;padding-top:8px;padding-bottom:8px;gap:6px 18px}
+      .nav .cta{display:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="ph-sample-banner">
+    <span><b>SAMPLE</b> 이 페이지는 플레인홈이 제작한 샘플 디자인입니다. 실제 의료기관이 아닙니다.</span>
+    <a href="../../index.html#work">← 플레인홈으로 돌아가기</a>
+  </div>
+
+  <div class="topbar">
+    <div class="wrap">
+      <span>대표전화 <b>02-000-0000</b></span>
+      <span>평일 09:00–18:30 · 토 09:00–13:00</span>
+      <span class="now"><i></i>지금 진료 중</span>
+    </div>
+  </div>
+
+  <header>
+    <div class="wrap nav">
+      <a href="#" class="brand">
+        <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="14" fill="#EAF3FA"/><path d="M16 9v14M9 16h14" stroke="#2F6496" stroke-width="3.2" stroke-linecap="round"/></svg>
+        하늘 내과의원
+      </a>
+      <nav class="menu"><a href="#depts">진료과목</a><a href="#doctor">의료진</a><a href="#visit">오시는 길</a></nav>
+      <a href="#visit" class="cta">진료 예약</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="kicker">건강검진 · 내시경 · 만성질환</p>
+        <h1>가까이에서 오래<br>지켜드립니다.</h1>
+        <p>동네 주치의처럼 편하게. 검진부터 만성질환 관리까지 한 곳에서 꼼꼼하게 살펴 드립니다.</p>
+        <div class="btns"><a href="#visit" class="btn btn-c">진료 예약하기</a><a href="#depts" class="btn btn-b">진료과목 보기</a></div>
+      </div>
+      <div class="hours-card">
+        <h3>진료시간 <small>공휴일 휴진</small></h3>
+        <table class="hours">
+          <tr><td>월 · 화 · 목 · 금</td><td>09:00 – 18:30</td></tr>
+          <tr class="today"><td>수 (야간진료)</td><td>09:00 – 20:30</td></tr>
+          <tr><td>토요일</td><td>09:00 – 13:00</td></tr>
+          <tr class="off"><td>일요일 · 공휴일</td><td>휴진</td></tr>
+        </table>
+        <p class="lunch">점심시간 13:00 – 14:00 (토요일은 점심시간 없이 진료)</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="depts">
+    <div class="wrap">
+      <div class="head"><p class="kicker">Departments</p><h2>진료과목</h2><p>필요한 진료를 빠르게 찾아보세요.</p></div>
+      <div class="depts">
+        <div class="dept"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 12h4l2-5 4 10 2-5h4"/></svg></div><h3>만성질환 관리</h3><p>고혈압·당뇨·고지혈증을 꾸준히 관리합니다.</p></div>
+        <div class="dept"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></div><h3>위·대장 내시경</h3><p>수면 내시경, 당일 결과 설명까지.</p></div>
+        <div class="dept"><div class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></div><h3>건강검진</h3><p>국가검진과 종합검진 패키지를 운영합니다.</p></div>
+        <div class="dept"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg></div><h3>예방접종</h3><p>독감·대상포진 등 성인 예방접종.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="doctor" id="doctor">
+    <div class="wrap">
+      <div class="portrait"><div><span>하</span>의료진 사진 영역<br>(샘플)</div></div>
+      <div>
+        <p class="kicker">Doctor</p>
+        <h2>하늘 원장 · 내과 전문의</h2>
+        <blockquote>“진료실에서 충분히 묻고, 충분히 설명하는 것. 그것이 제가 지키는 원칙입니다.”</blockquote>
+        <ul>
+          <li>OO대학교 의과대학 졸업</li>
+          <li>OO대학교병원 내과 전공의</li>
+          <li>소화기내과 분과전문의</li>
+          <li>대한내과학회 정회원</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="visit" id="visit">
+    <div class="wrap">
+      <div class="map"><span class="pin">하늘 내과의원</span></div>
+      <div class="visit-info">
+        <p style="font-size:14px;font-weight:700;color:var(--blue)">Location</p>
+        <h2>오시는 길</h2>
+        <dl>
+          <div><dt>주소</dt><dd>서울시 OO구 OO로 00, 하늘빌딩 2층</dd></div>
+          <div><dt>대중교통</dt><dd>OO역 2번 출구에서 도보 5분</dd></div>
+          <div><dt>주차</dt><dd>건물 주차장 1시간 무료</dd></div>
+        </dl>
+        <a href="tel:02-000-0000" class="tel">02-000-0000</a>
+      </div>
+    </div>
+  </section>
+
+  <footer><div class="wrap">하늘 내과의원 (샘플) · 대표원장 OOO · 서울시 OO구 OO로 00 — Designed by plainhome</div></footer>
+
+  <div class="callbar"><a href="tel:02-000-0000">전화하기</a><a href="#visit">진료 예약</a></div>
+</body>
+</html>

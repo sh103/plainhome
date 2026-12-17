@@ -1,0 +1,15 @@
+/* 모든 샘플 페이지 상단에 붙는 안내 띠 — 실제 업체로 오해하지 않도록 */
+.ph-sample-banner {
+  position: sticky; top: 0; z-index: 1000;
+  display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap;
+  padding: 9px 16px;
+  background: #16213A; color: #F2EFEA;
+  font: 500 13px/1.4 "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  text-align: center; word-break: keep-all;
+}
+.ph-sample-banner b { color: #C9A15C; font-weight: 700; letter-spacing: .08em; }
+.ph-sample-banner a {
+  color: #fff; text-decoration: none; font-weight: 600;
+  border: 1px solid rgba(242, 239, 234, .4); border-radius: 5px; padding: 3px 10px;
+}
+.ph-sample-banner a:hover { border-color: #C9A15C; color: #C9A15C; }

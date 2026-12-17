@@ -5,3 +5,6 @@
 .DS_Store
 Thumbs.db
 .vscode/
+
+# 도구 작업 기록 (홈페이지와 무관)
+.omc/

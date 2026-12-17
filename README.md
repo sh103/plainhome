@@ -13,6 +13,10 @@ index.html          메인 페이지 (한 페이지 구성)
 css/style.css       디자인 (색상 변수는 맨 위 :root에 모여 있음)
 js/main.js          메뉴 · 스크롤 효과
 assets/             로고 아이콘, 사진
+work/               작업사례 샘플 사이트 (가상의 업체, 상단에 샘플 안내 띠)
+  seoyun-law/       서윤 법률사무소
+  baron-tax/        바른 세무회계
+  hanul-clinic/     하늘 내과의원
 ```
 
 ## 색상

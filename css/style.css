@@ -302,7 +302,15 @@ p { margin: 0; }
   background: #fff; border-radius: 12px; overflow: hidden;
   border: 1px solid var(--line); transition: transform .25s, box-shadow .25s;
 }
+.work-card { display: block; color: inherit; }
 .work-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+.work-link {
+  display: inline-block; margin-top: 16px;
+  font-size: 14px; font-weight: 700; color: var(--navy);
+  border-bottom: 1px solid var(--brass); padding-bottom: 2px;
+  transition: color .2s;
+}
+.work-card:hover .work-link { color: var(--brass-dark); }
 .work-preview { background: var(--warm); padding: 28px 24px 0; }
 .work-preview .browser { border-radius: 10px 10px 0 0; box-shadow: 0 -2px 20px rgba(22, 33, 58, 0.08); }
 .work-info { padding: 24px 26px 30px; }

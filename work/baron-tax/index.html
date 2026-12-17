@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[샘플] 바른 세무회계 | 플레인홈 디자인 샘플</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="../sample-banner.css">
+  <style>
+    :root{--green:#1E4B3E;--green-d:#163A30;--mint:#E7F0EA;--paper:#FAFAF6;--lime:#9BCB6B;--ink:#17241F;--muted:#58655F}
+    *,*::before,*::after{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:"Pretendard","Malgun Gothic",sans-serif;color:var(--ink);background:var(--paper);line-height:1.7;word-break:keep-all}
+    a{color:inherit;text-decoration:none}
+    h1,h2,h3{margin:0;line-height:1.3;letter-spacing:-0.03em}
+    p{margin:0}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 32px}
+    .tag{display:inline-block;font-size:13px;font-weight:700;color:var(--green);background:var(--mint);border-radius:20px;padding:5px 14px;margin-bottom:16px}
+
+    header{background:var(--paper);border-bottom:1px solid rgba(23,36,31,.08)}
+    .nav{display:flex;align-items:center;height:74px;gap:48px}
+    .brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800}
+    .brand i{width:30px;height:30px;border-radius:8px;background:var(--green);display:grid;place-items:center;color:var(--lime);font-style:normal;font-size:16px}
+    .menu{display:flex;gap:32px;font-size:15px;color:var(--muted)}
+    .nav .cta{margin-left:auto;background:var(--green);color:#fff;font-weight:700;font-size:14px;padding:11px 20px;border-radius:8px}
+
+    .hero{padding:90px 0 100px;background:radial-gradient(ellipse at 90% 0%,#D6E8DA 0,transparent 55%),var(--paper)}
+    .hero-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center}
+    .hero h1{font-size:clamp(34px,4.6vw,52px);font-weight:800;margin-bottom:20px}
+    .hero h1 em{font-style:normal;color:var(--green);box-shadow:inset 0 -14px 0 rgba(155,203,107,.45)}
+    .hero p{font-size:18px;color:var(--muted);margin-bottom:34px}
+    .btns{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{display:inline-block;padding:15px 26px;border-radius:10px;font-weight:700;font-size:15px}
+    .btn-g{background:var(--green);color:#fff}
+    .btn-o{border:1.5px solid var(--green);color:var(--green)}
+
+    .calc{background:#fff;border-radius:18px;padding:30px;box-shadow:0 24px 50px rgba(30,75,62,.12);border:1px solid rgba(30,75,62,.08)}
+    .calc h3{font-size:18px;margin-bottom:4px}
+    .calc small{color:var(--muted);font-size:13px}
+    .field{margin-top:18px}
+    .field label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:6px}
+    .opts{display:flex;gap:8px;flex-wrap:wrap}
+    .opts span{font-size:14px;padding:9px 14px;border-radius:8px;border:1px solid rgba(23,36,31,.15)}
+    .opts span.on{background:var(--green);color:#fff;border-color:var(--green)}
+    .calc .result{margin-top:22px;background:var(--mint);border-radius:12px;padding:18px 20px;display:flex;justify-content:space-between;align-items:center}
+    .calc .result b{font-size:26px;color:var(--green)}
+    .calc .go{display:block;text-align:center;margin-top:14px;background:var(--green);color:#fff;font-weight:700;padding:14px;border-radius:10px}
+
+    section{padding:100px 0}
+    .head{text-align:center;max-width:640px;margin:0 auto 52px}
+    .head h2{font-size:clamp(28px,3.2vw,38px);font-weight:800;margin-bottom:12px}
+    .head p{color:var(--muted)}
+
+    .svc{background:var(--green);color:#EAF2EC}
+    .svc .head h2{color:#fff}
+    .svc .head p{color:rgba(234,242,236,.75)}
+    .svc .tag{background:rgba(155,203,107,.18);color:var(--lime)}
+    .price-table{width:100%;border-collapse:collapse;background:var(--green-d);border-radius:16px;overflow:hidden}
+    .price-table th,.price-table td{padding:20px 26px;text-align:left;border-bottom:1px solid rgba(234,242,236,.1);font-size:15px}
+    .price-table th{font-size:13px;color:var(--lime);font-weight:700;letter-spacing:.04em;background:rgba(0,0,0,.12)}
+    .price-table td b{font-size:17px;color:#fff}
+    .price-table td.p{font-weight:800;color:#fff;font-size:17px;white-space:nowrap}
+    .price-table tr:last-child td{border-bottom:0}
+    .note{text-align:center;font-size:13px;color:rgba(234,242,236,.6);margin-top:16px}
+
+    .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .col{background:#fff;border:1px solid rgba(23,36,31,.08);border-radius:16px;padding:28px}
+    .col .date{font-size:13px;color:var(--muted)}
+    .col h3{font-size:18px;margin:10px 0 10px}
+    .col p{font-size:14px;color:var(--muted)}
+    .col .more{display:inline-block;margin-top:16px;font-size:14px;font-weight:700;color:var(--green)}
+
+    .faq{background:var(--mint)}
+    .faq-list{max-width:780px;margin:0 auto}
+    details{background:#fff;border-radius:12px;margin-bottom:12px;padding:0 24px}
+    summary{cursor:pointer;list-style:none;padding:20px 0;font-weight:700;font-size:16px;display:flex;justify-content:space-between;gap:16px}
+    summary::-webkit-details-marker{display:none}
+    summary::after{content:"+";color:var(--green);font-size:22px;line-height:1}
+    details[open] summary::after{content:"–"}
+    details p{padding:0 0 22px;color:var(--muted);font-size:15px}
+
+    .cta-band{text-align:center}
+    .cta-band h2{font-size:clamp(26px,3vw,34px);font-weight:800;margin-bottom:12px}
+    .cta-band p{color:var(--muted);margin-bottom:28px}
+    .cta-band .btns{justify-content:center}
+    footer{background:var(--green-d);color:rgba(234,242,236,.55);font-size:13px;padding:30px 0}
+
+    @media (max-width:900px){
+      .menu{display:none}
+      .hero-grid,.cols{grid-template-columns:1fr}
+      section{padding:76px 0}
+      .price-table th:nth-child(3),.price-table td:nth-child(3){display:none}
+    }
+    @media (max-width:560px){
+      .wrap{padding:0 20px}
+      .price-table th,.price-table td{padding:16px 14px}
+      .nav .cta{padding:9px 14px;font-size:13px}
+    }
+  </style>
+</head>
+<body>
+  <div class="ph-sample-banner">
+    <span><b>SAMPLE</b> 이 페이지는 플레인홈이 제작한 샘플 디자인입니다. 실제 업체가 아닙니다.</span>
+    <a href="../../index.html#work">← 플레인홈으로 돌아가기</a>
+  </div>
+
+  <header>
+    <div class="wrap nav">
+      <a href="#" class="brand"><i>₩</i>바른 세무회계</a>
+      <nav class="menu"><a href="#services">서비스·요금</a><a href="#column">절세 칼럼</a><a href="#faq">자주 묻는 질문</a></nav>
+      <a href="#contact" class="cta">무료 진단</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="tag">법인 기장 · 절세 컨설팅</span>
+        <h1>세금, <em>미리 준비하면</em><br>달라집니다.</h1>
+        <p>매달 장부는 정확하게, 절세는 미리. 사업 규모에 맞는 세무 관리를 합리적인 요금으로 제공합니다.</p>
+        <div class="btns"><a href="#contact" class="btn btn-g">무료 세무 진단 받기</a><a href="#services" class="btn btn-o">요금 보기</a></div>
+      </div>
+      <div class="calc" aria-label="예상 기장료 계산 예시">
+        <h3>예상 기장료 알아보기</h3>
+        <small>※ 화면 예시입니다</small>
+        <div class="field"><label>사업자 유형</label><div class="opts"><span>개인</span><span class="on">법인</span></div></div>
+        <div class="field"><label>연 매출</label><div class="opts"><span>3억 미만</span><span class="on">3억~10억</span><span>10억 이상</span></div></div>
+        <div class="field"><label>직원 수</label><div class="opts"><span>없음</span><span class="on">1~5명</span><span>6명 이상</span></div></div>
+        <div class="result"><span>월 예상 기장료</span><b>22만원~</b></div>
+        <a href="#contact" class="go">정확한 견적 받기</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="svc" id="services">
+    <div class="wrap">
+      <div class="head"><span class="tag">Services</span><h2>서비스와 요금</h2><p>숨은 비용 없이, 계약 전에 모두 안내합니다.</p></div>
+      <table class="price-table">
+        <thead><tr><th>서비스</th><th>내용</th><th>대상</th><th>요금 (VAT 별도)</th></tr></thead>
+        <tbody>
+          <tr><td><b>개인 기장</b></td><td>장부 작성, 부가세·종합소득세 신고</td><td>개인사업자</td><td class="p">월 10만원~</td></tr>
+          <tr><td><b>법인 기장</b></td><td>장부, 법인세·부가세 신고, 결산</td><td>법인</td><td class="p">월 20만원~</td></tr>
+          <tr><td><b>4대보험 · 급여</b></td><td>급여 계산, 원천세, 4대보험 신고</td><td>직원 고용 사업장</td><td class="p">월 5만원~</td></tr>
+          <tr><td><b>절세 컨설팅</b></td><td>사업 구조 진단, 법인 전환 검토</td><td>연 매출 5억 이상</td><td class="p">별도 견적</td></tr>
+        </tbody>
+      </table>
+      <p class="note">※ 샘플용 예시 요금입니다.</p>
+    </div>
+  </section>
+
+  <section id="column">
+    <div class="wrap">
+      <div class="head"><span class="tag">Column</span><h2>절세 칼럼</h2><p>사장님이 꼭 알아야 할 세금 이야기를 쉽게 풀어 드립니다.</p></div>
+      <div class="cols">
+        <article class="col"><span class="date">2026. 12. 02</span><h3>연말 전에 꼭 챙겨야 할 법인 절세 체크리스트 5</h3><p>결산 전에 비용 처리와 가지급금 정리를 해 두면 내년 세금이 달라집니다.</p><a href="#" class="more">읽어보기 →</a></article>
+        <article class="col"><span class="date">2026. 11. 18</span><h3>개인사업자, 법인 전환은 언제가 좋을까?</h3><p>매출 규모별로 세 부담을 비교해 전환 시점을 판단하는 방법을 정리했습니다.</p><a href="#" class="more">읽어보기 →</a></article>
+        <article class="col"><span class="date">2026. 11. 03</span><h3>직원을 처음 채용할 때 알아야 할 세무 상식</h3><p>4대보험, 원천세, 고용지원금까지 처음 채용하는 사장님을 위한 안내입니다.</p><a href="#" class="more">읽어보기 →</a></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq" id="faq">
+    <div class="wrap">
+      <div class="head"><span class="tag">FAQ</span><h2>자주 묻는 질문</h2></div>
+      <div class="faq-list">
+        <details open><summary>다른 세무사무소에서 옮겨 와도 되나요?</summary><p>네. 기존 자료 이관은 저희가 직접 진행하며, 이관 비용은 받지 않습니다.</p></details>
+        <details><summary>사무실에 방문하지 않아도 되나요?</summary><p>자료는 온라인으로 받고, 상담은 전화·화상으로도 가능합니다. 원하시면 방문 상담도 해 드립니다.</p></details>
+        <details><summary>계약 기간이 정해져 있나요?</summary><p>최소 계약 기간은 없습니다. 한 달 전에 말씀해 주시면 언제든 해지할 수 있습니다.</p></details>
+        <details><summary>세무조사 대응도 해 주시나요?</summary><p>기장 고객은 세무조사 대응을 우선 지원하며, 별도 견적으로 안내해 드립니다.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band" id="contact">
+    <div class="wrap">
+      <h2>지금 내는 세금, 적정한지 궁금하다면</h2>
+      <p>무료 진단으로 놓치고 있는 절세 포인트를 찾아 드립니다. 대표전화 02-000-0000 · 평일 09:00–18:00</p>
+      <div class="btns"><a href="tel:02-000-0000" class="btn btn-g">전화로 상담하기</a><a href="#" class="btn btn-o">카카오톡 문의</a></div>
+    </div>
+  </section>
+
+  <footer><div class="wrap">바른 세무회계 (샘플) · 대표세무사 OOO · 서울시 OO구 OO로 00 — Designed by plainhome</div></footer>
+</body>
+</html>
