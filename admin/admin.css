@@ -1,0 +1,165 @@
+/* 관리자 화면 전용 스타일 (색과 글꼴은 ../css/style.css를 그대로 씀) */
+body.admin-page { background: #F2F6FC; min-height: 100vh; display: block; }
+.ad-container { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+
+.ad-header { background: #fff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20; }
+.ad-header .ad-container { height: 64px; display: flex; align-items: center; gap: 12px; }
+.ad-header .logo-mark { width: 30px; height: 30px; }
+.ad-header .logo-text { font-size: 21px; }
+.ad-badge {
+  font-size: 12px; font-weight: 700; color: var(--coral-deep); background: var(--coral-soft);
+  padding: 4px 10px; border-radius: 999px;
+}
+.ad-user { margin-left: auto; display: flex; gap: 6px; }
+.ad-link {
+  border: 0; background: none; font: inherit; font-size: 14px; color: var(--muted);
+  padding: 8px 10px; border-radius: 8px; cursor: pointer;
+}
+.ad-link:hover { color: var(--ink); background: var(--field); }
+
+.ad-loading { text-align: center; color: var(--muted); padding: 80px 0; }
+
+/* 카드 · 입력칸 공통 */
+.ad-card { background: #fff; border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow-md); }
+.ad-field { display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+.ad-field > span { font-weight: 600; color: var(--ink); }
+.ad-field input, .ad-field select, .ad-field textarea, .ad-field output,
+.ad-toolbar input, .ad-toolbar select, .ad-note-form textarea, .ad-memo textarea, .ad-status {
+  font: inherit; font-size: 15px; color: var(--ink);
+  border: 1px solid rgba(20, 36, 61, 0.16); border-radius: 10px; background: #fff; padding: 10px 12px;
+}
+.ad-field output { background: var(--field); font-weight: 700; }
+.ad-field textarea, .ad-note-form textarea, .ad-memo textarea { resize: vertical; line-height: 1.55; }
+.ad-field input:focus, .ad-field select:focus, .ad-field textarea:focus, .ad-toolbar input:focus,
+.ad-toolbar select:focus, .ad-note-form textarea:focus, .ad-memo textarea:focus, .ad-status:focus {
+  outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(43, 123, 242, 0.18);
+}
+.ad-field input[aria-invalid="true"] { border-color: var(--coral-deep); }
+.ad-check { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.ad-msg { min-height: 20px; font-size: 14px; color: var(--coral-deep); margin: 10px 0 0; }
+.ad-msg.ok { color: var(--blue-deep); }
+.ad-full { width: 100%; justify-content: center; }
+.ad-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+
+/* 로그인 */
+.ad-login { display: flex; justify-content: center; padding: 72px 20px; }
+.ad-login-card { width: 100%; max-width: 400px; padding: 34px 30px 30px; display: flex; flex-direction: column; gap: 14px; }
+.ad-login-card h1 { font-size: 24px; letter-spacing: -0.03em; }
+.ad-sub { color: var(--muted); font-size: 14px; margin-top: -6px; }
+
+/* 탭 */
+.ad-app { display: block; padding: 24px 0 80px; } /* 사이트 공통 main(flex) 설정 해제: 폭이 좁아지지 않게 */
+.ad-tabs { display: flex; gap: 6px; box-shadow: inset 0 -1px 0 var(--line); margin-bottom: 20px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+.ad-tabs button {
+  font: inherit; font-size: 15px; font-weight: 600; color: var(--muted); background: none; border: 0;
+  padding: 12px 16px; border-bottom: 3px solid transparent; cursor: pointer; white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.ad-tabs button:hover { color: var(--ink); }
+.ad-tabs button[aria-selected="true"] { color: var(--blue-deep); border-bottom-color: var(--blue); }
+.ad-count {
+  min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--coral);
+  color: #fff; font-size: 12px; display: inline-flex; align-items: center; justify-content: center;
+}
+
+.ad-toolbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+.ad-toolbar h2 { font-size: 20px; letter-spacing: -0.02em; margin-right: auto; }
+.ad-toolbar input[type="search"] { min-width: 240px; padding: 9px 12px; font-size: 14px; }
+.ad-toolbar select { padding: 9px 12px; font-size: 14px; }
+
+.ad-empty { text-align: center; color: var(--muted); padding: 48px 16px; background: #fff; border-radius: 14px; border: 1px dashed rgba(20, 36, 61, 0.18); }
+
+/* 상담 신청 · 견적 카드 */
+.ad-list { display: flex; flex-direction: column; gap: 12px; }
+.ad-item { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+.ad-item.is-new { border-left: 4px solid var(--coral); }
+.ad-item-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.ad-item-head .who { font-size: 17px; font-weight: 700; }
+.ad-item-head .when { color: var(--muted); font-size: 13px; }
+.ad-item-head .ad-status { margin-left: auto; padding: 6px 10px; font-size: 14px; font-weight: 600; }
+.ad-tag { font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 6px; background: var(--field); color: var(--muted); }
+.ad-tag.blue { background: var(--blue-soft); color: var(--blue-deep); }
+.ad-tag.coral { background: var(--coral-soft); color: var(--coral-deep); }
+.ad-contact { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 8px; font-size: 14px; }
+.ad-contact a { color: var(--blue-deep); }
+.ad-contact a:hover { text-decoration: underline; }
+.ad-message { margin-top: 12px; padding: 12px 14px; background: var(--field); border-radius: 10px; font-size: 15px; line-height: 1.65; white-space: pre-wrap; word-break: break-word; }
+.ad-memo { display: flex; gap: 8px; margin-top: 12px; align-items: flex-start; }
+.ad-memo textarea { flex: 1; min-height: 42px; font-size: 14px; padding: 8px 12px; }
+.ad-item-foot { display: flex; gap: 8px; justify-content: flex-end; margin-top: 10px; flex-wrap: wrap; }
+.ad-danger { color: var(--coral-deep) !important; }
+.ad-btn-mini {
+  font: inherit; font-size: 13px; font-weight: 600; padding: 7px 12px; border-radius: 8px; cursor: pointer;
+  border: 1px solid rgba(20, 36, 61, 0.16); background: #fff; color: var(--ink);
+}
+.ad-btn-mini:hover { border-color: var(--blue); color: var(--blue-deep); }
+.ad-btn-mini.ad-danger:hover { border-color: var(--coral-deep); }
+
+.ad-money { display: grid; grid-template-columns: repeat(3, auto); gap: 4px 24px; justify-content: start; margin-top: 10px; font-size: 14px; }
+.ad-money span { color: var(--muted); }
+.ad-money b { font-size: 16px; }
+
+/* 표 (회원 · 결제) */
+.ad-table-wrap { background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow-x: auto; }
+.ad-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.ad-table th { text-align: left; font-weight: 600; color: var(--muted); background: var(--field); padding: 11px 14px; white-space: nowrap; }
+.ad-table td { padding: 12px 14px; border-top: 1px solid var(--line); white-space: nowrap; }
+.ad-table tbody tr.click { cursor: pointer; }
+.ad-table tbody tr.click:hover { background: #F7FAFF; }
+.ad-table:has(tbody:empty) { display: none; }
+
+/* 대화상자 */
+.ad-dialog {
+  border: 0; border-radius: 18px; padding: 24px 26px; width: min(560px, calc(100vw - 24px));
+  max-height: calc(100vh - 40px); box-shadow: var(--shadow-lg); color: var(--ink);
+}
+.ad-dialog-wide { width: min(1000px, calc(100vw - 24px)); }
+.ad-dialog::backdrop { background: rgba(15, 28, 51, 0.45); }
+.ad-dialog-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.ad-dialog-head h3 { font-size: 20px; letter-spacing: -0.02em; }
+.ad-x { border: 0; background: none; font-size: 28px; line-height: 1; color: var(--muted); cursor: pointer; padding: 0 6px; }
+.ad-x:hover { color: var(--ink); }
+.ad-x:focus:not(:focus-visible) { outline: none; }
+.ad-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; }
+.ad-span2 { grid-column: span 2; }
+.ad-quo-no { font-size: 13px; color: var(--muted); margin: -8px 0 12px; }
+
+.ad-cus-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 28px; }
+.ad-meta { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; font-size: 14px; margin-bottom: 16px; padding: 12px 14px; background: var(--field); border-radius: 10px; }
+.ad-meta dt { color: var(--muted); }
+.ad-meta dd { margin: 0; word-break: break-all; }
+.ad-cus-side h4 { font-size: 15px; margin-bottom: 8px; }
+.ad-cus-side h4:not(:first-child) { margin-top: 22px; }
+.ad-cus-side h4 small { font-weight: 400; color: var(--muted); font-size: 12px; margin-left: 6px; }
+.ad-note-form { display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
+.ad-note-form textarea { width: 100%; font-size: 14px; }
+.ad-notes, .ad-related { list-style: none; padding: 0; margin: 10px 0 0; display: flex; flex-direction: column; gap: 8px; }
+.ad-notes li { background: var(--field); border-radius: 10px; padding: 10px 12px; font-size: 14px; line-height: 1.6; position: relative; }
+.ad-notes li p { white-space: pre-wrap; word-break: break-word; margin: 0; padding-right: 22px; }
+.ad-notes li time { display: block; font-size: 12px; color: var(--muted); margin-top: 4px; }
+.ad-notes li button { position: absolute; top: 6px; right: 6px; border: 0; background: none; color: var(--muted); cursor: pointer; font-size: 16px; }
+.ad-notes li button:hover { color: var(--coral-deep); }
+.ad-related li { font-size: 14px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.ad-related .none, .ad-notes .none { color: var(--muted); background: none; padding: 0; }
+
+.ad-toast {
+  position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 100;
+  background: var(--ink); color: #fff; padding: 12px 20px; border-radius: 12px; font-size: 14px;
+  box-shadow: var(--shadow-lg); max-width: calc(100vw - 32px);
+}
+.ad-toast.err { background: var(--coral-deep); }
+
+@media (max-width: 860px) {
+  .ad-cus-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .ad-container { padding: 0 14px; }
+  .ad-header .logo-text { display: none; }
+  .ad-toolbar input[type="search"] { min-width: 0; flex: 1 1 100%; order: 5; }
+  .ad-item { padding: 16px; }
+  .ad-item-head .ad-status { margin-left: 0; }
+  .ad-form-grid { grid-template-columns: 1fr; }
+  .ad-span2 { grid-column: auto; }
+  .ad-dialog { padding: 20px 18px; }
+  .ad-money { grid-template-columns: 1fr 1fr 1fr; gap: 2px 12px; }
+}
