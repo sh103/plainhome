@@ -1,0 +1,7 @@
+# 브레인스토밍 시안 (작업용)
+.superpowers/
+
+# OS / 편집기
+.DS_Store
+Thumbs.db
+.vscode/
