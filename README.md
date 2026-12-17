@@ -118,3 +118,11 @@ https://sh103.github.io/plainhome/pay/?quote=PH-20261217-01&amount=819500&type=�
 - `work/img/clinic-doctor.webp` — cc0, https://www.rawpixel.com/image/5903891/photo-image-public-domain-green-pen
 
 작업사례 카드 이미지(`work/thumbs/`)는 샘플 사이트 첫 화면을 찍은 것입니다. 샘플을 고치면 다시 찍어야 합니다.
+
+## 회원(고객) 정보 — Supabase
+
+- 프로젝트: `sh103's Project` (서울 지역, 무료 요금제)
+- 표 설계도: `supabase/migrations/20261217000000_create_customers.sql` (이미 Supabase에 적용됨)
+- `customers` 표 순서: 아이디(이메일) · 이름 · 전화번호 · 사무소명 · 우편번호/주소/상세주소 · 약관/개인정보 동의 시각 · 마케팅 동의 · 가입일 · 수정일
+- 비밀번호는 표에 없습니다. Supabase 로그인 기능이 암호화해 따로 보관합니다.
+- 고객은 자기 정보만 보고 고칠 수 있고, 아이디·동의 시각·가입일은 고칠 수 없습니다.
