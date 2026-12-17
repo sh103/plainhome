@@ -50,3 +50,14 @@ Unsplash 무료 라이선스 사진 (상업적 사용 가능)
 - `404.html`: `/plainhome/` 로 시작하는 경로 → `/` 로
 
 링크 미리보기 이미지(`assets/og-image.png`, 1200×630)는 카카오톡·문자·SNS로 링크를 보낼 때 보입니다.
+
+샘플 사이트 사진 (`work/img/`) — Openverse에서 찾은 CC0(저작권 표시 의무 없음) 사진
+- `work/img/law-hero.webp` — cc0, https://www.rawpixel.com/image/430777/free-photo-image-conference-room-meeting-business-people
+- `work/img/law-consult.jpg` — cc0, https://stocksnap.io/photo/work-business-WQ2JMRIIQB
+- `work/img/tax-hero.webp` — cc0, https://www.rawpixel.com/image/6112785/photo-image-public-domain-laptop-calculator
+- `work/img/tax-notes.webp` — cc0, https://www.rawpixel.com/image/5916855/woman-writing-notepad
+- `work/img/tax-calc.jpg` — cc0, https://stocksnap.io/photo/calculator-numbers-Y2GUBQIPXD
+- `work/img/clinic-room.webp` — cc0, https://www.rawpixel.com/image/9657895/image-public-domain-hospital-door
+- `work/img/clinic-doctor.webp` — cc0, https://www.rawpixel.com/image/5903891/photo-image-public-domain-green-pen
+
+작업사례 카드 이미지(`work/thumbs/`)는 샘플 사이트 첫 화면을 찍은 것입니다. 샘플을 고치면 다시 찍어야 합니다.

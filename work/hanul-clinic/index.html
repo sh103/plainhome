@@ -31,7 +31,7 @@
     .menu{display:flex;gap:32px;font-size:15px;color:var(--muted)}
     .nav .cta{margin-left:auto;background:var(--coral);color:#fff;font-weight:700;font-size:14px;padding:11px 20px;border-radius:30px}
 
-    .hero{background:linear-gradient(160deg,var(--sky) 0%,var(--sky2) 100%);position:relative;overflow:hidden}
+    .hero{background:linear-gradient(90deg,rgba(234,243,250,.98) 0%,rgba(234,243,250,.93) 45%,rgba(211,230,244,.72) 100%),url("../img/clinic-room.webp") center/cover;position:relative;overflow:hidden}
     .hero::after{content:"";position:absolute;right:-80px;bottom:-160px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.9),rgba(255,255,255,0) 70%)}
     .hero .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center;padding-top:84px;padding-bottom:84px;position:relative;z-index:1}
     .hero .kicker{font-size:15px;font-weight:700;color:var(--blue);margin-bottom:14px}
@@ -68,8 +68,7 @@
 
     .doctor{background:var(--blue-d);color:#E3EEF7}
     .doctor .wrap{display:grid;grid-template-columns:320px 1fr;gap:56px;align-items:center}
-    .portrait{height:380px;border-radius:24px;background:linear-gradient(160deg,#3B76AD,#1C3E60);display:grid;place-items:center;color:rgba(255,255,255,.85);font-size:15px;text-align:center}
-    .portrait span{display:block;font-size:56px;font-weight:800;color:#fff;margin-bottom:6px}
+    .portrait{height:380px;width:100%;border-radius:24px;object-fit:cover;display:block;box-shadow:0 20px 44px rgba(0,0,0,.25)}
     .doctor .kicker{font-size:14px;font-weight:700;color:#9CCBF0;margin-bottom:10px}
     .doctor h2{font-size:clamp(26px,3vw,34px);color:#fff;margin-bottom:18px}
     .doctor blockquote{margin:0 0 26px;font-size:18px;line-height:1.7;color:#fff;border-left:3px solid var(--coral);padding-left:18px}
@@ -175,7 +174,7 @@
 
   <section class="doctor" id="doctor">
     <div class="wrap">
-      <div class="portrait"><div><span>하</span>의료진 사진 영역<br>(샘플)</div></div>
+      <img class="portrait" src="../img/clinic-doctor.webp" alt="진료 차트 위에 놓인 청진기와 펜" loading="lazy" width="1024" height="683">
       <div>
         <p class="kicker">Doctor</p>
         <h2>하늘 원장 · 내과 전문의</h2>

@@ -30,7 +30,7 @@
     .menu a:hover{color:var(--ink)}
     .nav .call{margin-left:auto;background:var(--navy);color:#fff;font-size:14px;font-weight:600;padding:11px 20px;border-radius:4px}
 
-    .hero{background:linear-gradient(115deg,var(--navy-d),var(--navy) 60%,#2C3B5F);color:#F4F1EA;position:relative;overflow:hidden}
+    .hero{background:linear-gradient(105deg,rgba(19,28,51,.97) 0%,rgba(29,41,69,.9) 50%,rgba(29,41,69,.72) 100%),url("../img/law-hero.webp") center/cover;color:#F4F1EA;position:relative;overflow:hidden}
     .hero::after{content:"";position:absolute;right:-120px;top:-120px;width:520px;height:520px;border:1px solid rgba(176,141,87,.35);border-radius:50%}
     .hero::before{content:"";position:absolute;right:-40px;top:-40px;width:360px;height:360px;border:1px solid rgba(176,141,87,.2);border-radius:50%}
     .hero .wrap{padding-top:110px;padding-bottom:110px;position:relative;z-index:1}
@@ -80,10 +80,7 @@
     .info{display:grid;gap:0;border-top:1px solid rgba(244,241,234,.15)}
     .info div{display:flex;justify-content:space-between;gap:20px;padding:18px 0;border-bottom:1px solid rgba(244,241,234,.15);font-size:15px}
     .info span{opacity:.65}
-    .map{margin-top:28px;height:160px;border-radius:2px;background:
-      repeating-linear-gradient(0deg,rgba(244,241,234,.06) 0 1px,transparent 1px 28px),
-      repeating-linear-gradient(90deg,rgba(244,241,234,.06) 0 1px,transparent 1px 28px),#24324F;
-      display:grid;place-items:center;font-size:13px;opacity:.85}
+    .consult-photo{margin-top:28px;width:100%;height:220px;object-fit:cover;border-radius:2px;display:block;filter:saturate(.85)}
     footer{background:var(--navy-d);color:rgba(244,241,234,.5);font-size:13px;padding:30px 0}
 
     @media (max-width:900px){
@@ -172,7 +169,7 @@
         <p class="label">Contact</p>
         <h2>혼자 고민하지 마세요.</h2>
         <p>첫 상담에서 사건의 방향을 분명히 말씀드리겠습니다.</p>
-        <div class="map">지도 영역 (샘플)</div>
+        <img class="consult-photo" src="../img/law-consult.jpg" alt="상담 후 악수를 나누는 두 사람의 손" loading="lazy" width="960" height="640">
       </div>
       <div class="info">
         <div><span>대표전화</span>02-000-0000</div>
