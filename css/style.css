@@ -562,6 +562,79 @@ p { margin: 0; }
 }
 .quick-contact a:hover::before { opacity: 1; }
 
+/* ---------- 세련된 메일 아이콘 (밝은 하늘빛 그라데이션) ---------- */
+.i-mail .i-mail-fold { opacity: .55; }
+.ci-icon.ci-mail {
+  background: linear-gradient(135deg, #9AE8FF 0%, #5DB9FF 55%, #8FA2FF 100%);
+  box-shadow: 0 6px 18px rgba(120, 200, 255, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+.ci-icon.ci-mail svg { stroke: #fff; }
+.contact-item:hover .ci-mail svg { animation: mailWiggle .6s ease; }
+.footer-icons a.fi-mail:hover { background: linear-gradient(135deg, #7FDBFF, #4C9BFF 60%, #8A8CFF); border-color: transparent; }
+.quick-contact a.qc-mail { background: linear-gradient(135deg, #8BE3FF 0%, #4FA3FF 60%, #8C8FFF 100%); }
+.quick-contact a.qc-mail svg { stroke: #fff; }
+.quick-contact a.qc-mail:hover { background: linear-gradient(135deg, #6FD6FF 0%, #3A8BFA 60%, #7C7FFF 100%); }
+.quick-contact a.qc-mail::after { /* 은은하게 퍼지는 빛 고리 */
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  box-shadow: 0 0 0 0 rgba(90, 180, 255, 0.5);
+  animation: pulseRing 2.8s ease-out infinite;
+}
+@keyframes pulseRing {
+  0% { box-shadow: 0 0 0 0 rgba(90, 180, 255, 0.5); }
+  70%, 100% { box-shadow: 0 0 0 14px rgba(90, 180, 255, 0); }
+}
+@keyframes mailWiggle {
+  0%, 100% { transform: none; }
+  30% { transform: translateY(-2px) rotate(-6deg); }
+  60% { transform: translateY(0) rotate(4deg); }
+}
+
+/* ---------- 은은한 움직임 ---------- */
+/* 첫 화면: 글이 차례로 떠오름 */
+.hero-copy > * { animation: riseIn .9s cubic-bezier(.2, .7, .2, 1) both; }
+.hero-copy > :nth-child(1) { animation-delay: .05s; }
+.hero-copy > :nth-child(2) { animation-delay: .15s; }
+.hero-copy > :nth-child(3) { animation-delay: .28s; }
+.hero-copy > :nth-child(4) { animation-delay: .4s; }
+.hero-visual { animation: fadeIn 1.2s ease .2s both; }
+@keyframes riseIn { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+@keyframes fadeIn { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: none; } }
+
+/* "첫 화면" 글자에 빛이 흐름 */
+.hero h1 em { background-size: 220% 100%; background-image: linear-gradient(90deg, var(--blue) 0%, var(--cyan) 35%, var(--blue) 70%, var(--cyan) 100%); animation: shimmer 7s ease-in-out infinite alternate; }
+@keyframes shimmer { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+
+/* 사진·샘플 화면·휴대폰이 서로 다른 속도로 둥실 */
+.art-frame { animation: floatY 9s ease-in-out infinite; }
+.hero-visual .mock { animation: floatMock 7s ease-in-out infinite; }
+.hero-visual .phone { animation: floatPhone 6s ease-in-out infinite; }
+@keyframes floatY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes floatMock { 0%, 100% { transform: translateY(-50%); } 50% { transform: translateY(calc(-50% - 8px)); } }
+@keyframes floatPhone { 0%, 100% { transform: rotate(4deg) translateY(0); } 50% { transform: rotate(2.5deg) translateY(-12px); } }
+
+/* 사진 뒤 원이 천천히 돌고, 작은 코랄 점이 궤도를 따라감 */
+.art-ring { animation: spin 28s linear infinite; }
+.art-ring::after {
+  content: ""; position: absolute; top: 18px; left: 50%; width: 10px; height: 10px; margin-left: -5px;
+  border-radius: 50%; background: var(--coral); box-shadow: 0 0 0 6px rgba(242, 121, 90, 0.15);
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* 배경의 빛 번짐이 천천히 흘러감 */
+.hero::before {
+  content: ""; position: absolute; width: 520px; height: 520px; border-radius: 50%;
+  left: 38%; top: 8%; z-index: 0; pointer-events: none;
+  background: radial-gradient(circle, rgba(86, 198, 238, 0.20) 0%, rgba(255, 190, 160, 0.14) 45%, transparent 70%);
+  filter: blur(10px);
+  animation: drift 18s ease-in-out infinite alternate;
+}
+.hero > .container { position: relative; z-index: 1; }
+@keyframes drift { from { transform: translate(0, 0) scale(1); } to { transform: translate(-80px, 60px) scale(1.15); } }
+
+/* 서비스 카드에 마우스를 올리면 아이콘이 살짝 뜀 */
+.service-card:hover .service-icon { animation: hop .5s ease; }
+@keyframes hop { 40% { transform: translateY(-5px); } }
+
 /* ---------- Reveal animation ---------- */
 .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
 .reveal.in { opacity: 1; transform: none; }
@@ -570,6 +643,7 @@ p { margin: 0; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .btn:hover, .service-card:hover, .work-card:hover, .contact-item:hover { transform: none; }
   .gallery figure:hover img { transform: none; }
+  *, *::before, *::after { animation: none !important; }
 }
 
 /* ---------- Responsive ---------- */
