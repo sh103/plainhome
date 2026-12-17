@@ -4,11 +4,12 @@
   var header = document.querySelector('.site-header');
   var toggle = document.querySelector('.menu-toggle');
   var mobileNav = document.getElementById('mobile-nav');
+  var SESSION_KEY = 'sb-yajzocyvoposisoxibhn-auth-token'; // Supabase가 브라우저에 남기는 로그인 기록 이름
 
   // 로그인돼 있으면 메뉴의 "로그인"을 "내 정보"로 바꿈
   // (Supabase가 브라우저에 남겨 두는 로그인 기록이 있는지만 확인)
   try {
-    if (localStorage.getItem('sb-yajzocyvoposisoxibhn-auth-token')) {
+    if (localStorage.getItem(SESSION_KEY)) {
       document.querySelectorAll('[data-auth-link]').forEach(function (a) {
         a.textContent = '내 정보';
         a.href = 'mypage.html';
@@ -79,11 +80,30 @@
   }
 
   // ===== 온라인 상담 신청 =====
-  // 문의를 받을 주소. FormSubmit(무료, 가입 없음)을 쓰면
-  // 'https://formsubmit.co/ajax/받을이메일주소' 형태로 넣으면 됩니다.
-  // (처음 한 번 그 메일함으로 오는 확인 메일의 버튼을 눌러야 전달이 시작됩니다)
-  // 비어 있으면 전송하지 않고 "연결 준비 중" 안내만 보여 줍니다.
-  var INQUIRY_ENDPOINT = '';
+  // 상담 신청은 Supabase의 inquiries 표에 저장됩니다. (Supabase → Table Editor → inquiries 에서 확인)
+  // 아래 주소와 키는 공개용입니다. 이 키로는 "보내기"만 되고, 남이 보낸 내용은 읽을 수 없습니다.
+  var SUPABASE_URL = 'https://yajzocyvoposisoxibhn.supabase.co';
+  var SUPABASE_KEY = 'sb_publishable_fW7Pn42yusb_WpBIOtmEmw_-Z0FvfW_';
+
+  // 로그인한 회원이면 그 회원의 상담 신청으로 저장 (아니면 비회원으로)
+  function currentSession() {
+    try {
+      var s = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
+      if (s && s.access_token && s.user && s.expires_at * 1000 > Date.now() + 30000) return s;
+    } catch (e) {}
+    return null;
+  }
+  function saveInquiry(row, session) {
+    var headers = { apikey: SUPABASE_KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' };
+    var body = Object.assign({}, row);
+    if (session) { headers.Authorization = 'Bearer ' + session.access_token; body.customer_id = session.user.id; }
+    return fetch(SUPABASE_URL + '/rest/v1/inquiries', { method: 'POST', headers: headers, body: JSON.stringify(body) })
+      .then(function (res) {
+        // 로그인 기록이 낡았으면 비회원으로 다시 보냄
+        if (res.status === 401 && session) return saveInquiry(row, null);
+        return res;
+      });
+  }
 
   var form = document.getElementById('inquiry-form');
   if (form) {
@@ -99,7 +119,7 @@
       var firstBad = null;
       form.querySelectorAll('[required]').forEach(function (el) {
         var bad = el.type === 'checkbox' ? !el.checked : !el.value.trim();
-        if (!bad && el.name === 'phone') bad = el.value.replace(/[^0-9]/g, '').length < 9;
+        if (!bad && el.name === 'phone') bad = !/^0[0-9]{8,10}$/.test(el.value.replace(/[^0-9]/g, ''));
         var wrap = el.closest('.inq-field') || el.closest('.inq-consent');
         if (wrap) wrap.classList.toggle('invalid', bad);
         if (bad && !firstBad) firstBad = el;
@@ -132,38 +152,27 @@
         return;
       }
 
-      if (!INQUIRY_ENDPOINT) {
-        setStatus('온라인 문의 접수는 아직 연결 준비 중이에요. 입력하신 내용은 전송되지 않았습니다. 전화나 이메일로 연락 부탁드립니다.', 'info');
-        return;
-      }
-
-      var data = {
-        '성함·사무소명': form.elements.name.value.trim(),
-        '연락처': form.elements.phone.value.trim(),
-        '이메일': form.elements.email.value.trim() || '(없음)',
-        '업종': form.elements.industry.value,
-        '관심 상품': form.elements.plan.value || '아직 모르겠어요',
-        '문의 내용': form.elements.message.value.trim(),
-        _subject: '[플레인홈] 새 상담 신청 - ' + form.elements.name.value.trim(),
-        _template: 'table',
-        _captcha: 'false'
+      var row = {
+        name: form.elements.name.value.trim(),
+        phone: form.elements.phone.value.replace(/[^0-9]/g, ''),
+        email: form.elements.email.value.trim() || null,
+        industry: form.elements.industry.value,
+        plan: form.elements.plan.value || null,
+        message: form.elements.message.value.trim(),
+        privacy_agreed: true
       };
-      if (data['이메일'] !== '(없음)') data._replyto = data['이메일'];
 
       submitBtn.disabled = true;
       submitBtn.textContent = '보내는 중…';
       setStatus('', '');
 
-      fetch(INQUIRY_ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(data)
-      })
-        .then(function (res) { return res.json().catch(function () { return {}; }).then(function (j) { return { ok: res.ok, j: j }; }); })
-        .then(function (r) {
-          if (r.ok && String(r.j.success) !== 'false') {
+      saveInquiry(row, currentSession())
+        .then(function (res) {
+          if (res.ok) {
             form.reset();
             setStatus('상담 신청이 접수되었습니다. 평일 기준 하루 안에 연락드릴게요. 감사합니다!', 'ok');
+          } else if (res.status === 400) {
+            setStatus('입력한 내용 중 맞지 않는 값이 있어요. 연락처와 이메일을 확인해 주세요.', 'err');
           } else {
             throw new Error('send failed');
           }
