@@ -36,7 +36,10 @@ body {
   margin: 0;
   font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
   color: var(--ink);
-  background: var(--bg);
+  /* 페이지 전체를 하나로 이어지는 배경: 하늘빛과 살구빛이 경계 없이 번갈아 흐름 */
+  background: linear-gradient(180deg,
+    #D2E4FF 0%, #E2EEFF 12%, #F7E8E3 27%, #E0ECFF 42%,
+    #F6E6E1 57%, #DDEAFF 72%, #F3E7EC 86%, #E3EDFF 100%);
   font-size: 16px;
   line-height: 1.7;
   word-break: keep-all;
@@ -176,8 +179,7 @@ p { margin: 0; }
   background:
     radial-gradient(40% 50% at 12% 18%, rgba(86, 198, 238, 0.22), transparent 70%),
     radial-gradient(35% 45% at 92% 8%, rgba(43, 123, 242, 0.18), transparent 70%),
-    radial-gradient(30% 40% at 70% 95%, rgba(255, 200, 170, 0.30), transparent 70%),
-    linear-gradient(180deg, #D9E9FF 0%, var(--bg) 100%);
+    radial-gradient(30% 40% at 70% 95%, rgba(255, 190, 160, 0.34), transparent 70%);
 }
 .hero-grid {
   display: grid;
@@ -208,7 +210,7 @@ p { margin: 0; }
 /* 오른쪽: 아치형 사진 + 샘플 화면 */
 .hero-visual { position: relative; height: 560px; }
 .art-frame {
-  position: absolute; right: 9%; top: 0; bottom: 44px; width: 64%;
+  position: absolute; right: 18%; top: 0; bottom: 44px; width: 60%;
   border-radius: 240px 240px 28px 28px; overflow: hidden;
   box-shadow: var(--shadow-lg);
 }
@@ -218,11 +220,12 @@ p { margin: 0; }
   background: linear-gradient(180deg, transparent 60%, rgba(255, 255, 255, 0.18) 100%);
 }
 .art-ring { /* 사진 오른쪽 위에 살짝 걸친 원: 왼쪽 아래 샘플 화면과 대각선으로 균형 */
-  position: absolute; right: -14%; top: 30px; width: 180px; height: 180px; z-index: 1;
+  position: absolute; right: -4%; top: 30px; width: 180px; height: 180px; z-index: 1;
   border: 1.5px solid rgba(242, 121, 90, 0.45); border-radius: 50%;
 }
 /* 샘플 화면은 사진 왼쪽 아래 모서리에만 살짝 걸치고, 유리처럼 반투명하게 */
-.hero-visual .mock { position: absolute; left: -7%; bottom: -26px; width: 50%; z-index: 1; }
+/* 상담 예약 화면은 왼쪽으로, 사진 밑선에 맞추고 살짝 기울임 */
+.hero-visual .mock { position: absolute; left: -9%; bottom: 44px; width: 44%; z-index: 1; transform-origin: 100% 100%; transform: rotate(-5deg); }
 .hero-visual .browser {
   background: rgba(255, 255, 255, 0.80);
   backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
@@ -233,11 +236,12 @@ p { margin: 0; }
 .hero-visual .mini-cards div { background: rgba(232, 240, 250, 0.8); }
 /* 휴대폰은 주인공이 아니므로 반투명하게 */
 .hero-visual .phone {
-  position: absolute; right: -3%; bottom: 70px; z-index: 2;
+  position: absolute; right: 2%; bottom: 44px; z-index: 2;
   width: 118px; height: 232px;
-  opacity: .7;
+  opacity: .78;
+  transform-origin: 0% 100%;
   backdrop-filter: blur(6px);
-  transform: rotate(4deg);
+  transform: rotate(6deg);
 }
 .sample-tag {
   position: absolute; left: 0; bottom: 100%; margin-bottom: 10px;
@@ -313,8 +317,7 @@ p { margin: 0; }
 
 /* ---------- Sections ---------- */
 .section { padding: 120px 0; }
-.section-sky { background: var(--sky); }
-.section-white { background: var(--bg); }
+.section-sky, .section-white { background: transparent; }
 
 .section-head { max-width: 680px; margin-bottom: 56px; }
 .section-head h2 { font-size: clamp(28px, 3.2vw, 40px); font-weight: 800; margin-bottom: 16px; letter-spacing: -0.03em; }
@@ -377,7 +380,7 @@ p { margin: 0; }
 }
 
 /* Mood: 예술적인 사진 갤러리 */
-.mood { background: var(--bg); overflow: hidden; }
+.mood { overflow: hidden; }
 .mood-head { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: end; margin-bottom: 56px; }
 .mood-head h2 { font-size: clamp(30px, 3.6vw, 46px); font-weight: 800; letter-spacing: -0.04em; line-height: 1.25; }
 .mood-head h2 em { font-style: normal; color: var(--coral); }
@@ -444,7 +447,7 @@ p { margin: 0; }
 }
 
 /* About */
-.about { background: var(--sky); }
+.about { background: transparent; }
 .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; position: relative; z-index: 0; }
 .about-photo { position: relative; }
 .about-photo img { border-radius: 20px; aspect-ratio: 4 / 3.4; object-fit: cover; width: 100%; height: auto; }
@@ -619,8 +622,8 @@ p { margin: 0; }
 .hero-visual .mock { animation: floatMock 7s ease-in-out infinite; }
 .hero-visual .phone { animation: floatPhone 6s ease-in-out infinite; }
 @keyframes floatY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
-@keyframes floatMock { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
-@keyframes floatPhone { 0%, 100% { transform: rotate(4deg) translateY(0); } 50% { transform: rotate(2.5deg) translateY(-12px); } }
+@keyframes floatMock { 0%, 100% { transform: rotate(-5deg) translateY(0); } 50% { transform: rotate(-5deg) translateY(-8px); } }
+@keyframes floatPhone { 0%, 100% { transform: rotate(6deg) translateY(0); } 50% { transform: rotate(6deg) translateY(-10px); } }
 
 /* 사진 뒤 원이 천천히 돌고, 작은 코랄 점이 궤도를 따라감 */
 .art-ring { animation: spin 28s linear infinite; }
@@ -711,9 +714,21 @@ p { margin: 0; }
   .hero-visual { height: 360px; margin-bottom: 20px; }
   .art-ring { width: 110px; height: 110px; right: -4%; top: 18px; }
   .art-ring::after { top: 8px; width: 8px; height: 8px; margin-left: -4px; }
-  .art-frame { width: 64%; right: 14%; bottom: 60px; border-radius: 160px 160px 22px 22px; }
-  .hero-visual .mock { width: 52%; left: -2%; bottom: -24px; }
-  .hero-visual .phone { width: 80px; height: 158px; right: 0; bottom: 30px; padding: 10px 6px 6px; border-width: 4px; }
+  .art-frame { width: 58%; right: 20%; bottom: 40px; border-radius: 160px 160px 22px 22px; }
+  .hero-visual .mock { width: 50%; left: 1%; bottom: 40px; }
+  .hero-visual .browser-bar { height: 22px; padding: 0 8px; gap: 4px; }
+  .hero-visual .browser-bar i { width: 6px; height: 6px; }
+  .hero-visual .browser-bar span { font-size: 8px; padding: 1px 6px; margin-left: 6px; }
+  .hero-visual .mini-nav { padding: 7px 9px; font-size: 9px; }
+  .hero-visual .mini-nav em { font-size: 8px; padding: 3px 7px; }
+  .hero-visual .browser .mini-hero { margin: 0 9px; padding: 10px; min-height: 72px; }
+  .hero-visual .browser .mini-hero small { font-size: 8px; margin-bottom: 3px; }
+  .hero-visual .browser .mini-hero strong { font-size: 11px; }
+  .hero-visual .mini-cards { margin: 7px 9px 0; gap: 5px; }
+  .hero-visual .mini-cards div { height: 22px; }
+  .hero-visual .browser-body { padding-bottom: 9px; }
+  .sample-tag { font-size: 9px; padding: 1px 7px; margin-bottom: 6px; }
+  .hero-visual .phone { width: 80px; height: 158px; right: 0; bottom: 40px; padding: 10px 6px 6px; border-width: 4px; }
   .mini-hero { min-height: 110px; padding: 16px; margin: 0 14px; }
   .mini-hero strong { font-size: 16px; }
   .mini-hero.sm { min-height: 84px; padding: 10px; }
