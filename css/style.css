@@ -206,7 +206,7 @@ p { margin: 0; }
 /* 오른쪽: 아치형 사진 + 샘플 화면 */
 .hero-visual { position: relative; height: 560px; }
 .art-frame {
-  position: absolute; right: 4%; top: 0; bottom: 30px; width: 68%;
+  position: absolute; right: 9%; top: 0; bottom: 44px; width: 64%;
   border-radius: 240px 240px 28px 28px; overflow: hidden;
   box-shadow: var(--shadow-lg);
 }
@@ -219,13 +219,21 @@ p { margin: 0; }
   position: absolute; right: -40px; top: -30px; width: 220px; height: 220px;
   border: 1px solid rgba(43, 123, 242, 0.25); border-radius: 50%;
 }
-.hero-visual .mock { position: absolute; left: -4%; bottom: 0; width: 58%; z-index: 1; }
-.hero-visual .browser { box-shadow: var(--shadow-lg); }
+/* 샘플 화면은 사진 왼쪽 아래 모서리에만 살짝 걸치고, 유리처럼 반투명하게 */
+.hero-visual .mock { position: absolute; left: -7%; bottom: -26px; width: 50%; z-index: 1; }
+.hero-visual .browser {
+  background: rgba(255, 255, 255, 0.80);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-color: rgba(255, 255, 255, 0.7);
+  box-shadow: 0 24px 50px rgba(30, 70, 140, 0.16);
+}
+.hero-visual .browser-bar { background: rgba(238, 243, 250, 0.7); }
+.hero-visual .mini-cards div { background: rgba(232, 240, 250, 0.8); }
 /* 휴대폰은 주인공이 아니므로 반투명하게 */
 .hero-visual .phone {
-  position: absolute; right: -2%; bottom: -14px; z-index: 2;
-  width: 128px; height: 252px;
-  opacity: .6;
+  position: absolute; right: -3%; bottom: 70px; z-index: 2;
+  width: 118px; height: 232px;
+  opacity: .7;
   backdrop-filter: blur(6px);
   transform: rotate(4deg);
 }
@@ -271,15 +279,15 @@ p { margin: 0; }
 }
 .mini-nav em {
   font-style: normal; font-size: 11px; font-weight: 600;
-  padding: 5px 12px; border-radius: 4px; background: #1D2945; color: #fff;
+  padding: 5px 12px; border-radius: 999px; background: var(--coral); color: #fff;
 }
 .mini-hero {
   margin: 0 16px; border-radius: 8px; padding: 20px 18px; color: #fff;
   min-height: 118px; display: flex; flex-direction: column; justify-content: flex-end;
 }
-.mini-hero small { font-size: 11px; opacity: .75; margin-bottom: 6px; }
+.mini-hero small { font-size: 11px; opacity: .9; margin-bottom: 6px; }
 .mini-hero strong { font-size: 17px; line-height: 1.35; letter-spacing: -0.02em; }
-.mini-hero.law { background: linear-gradient(135deg, #1D2945, #3D4C70); }
+.mini-hero.law { background: linear-gradient(135deg, #3E9BFF 0%, #6CC8F4 100%); }
 .mini-hero.sm { margin: 0; min-height: 98px; padding: 12px; }
 .mini-hero.sm strong { font-size: 12px; }
 .mini-cards {
@@ -698,10 +706,10 @@ p { margin: 0; }
 
 @media (max-width: 520px) {
   .service-grid, .process-list { grid-template-columns: 1fr; }
-  .hero-visual { height: 340px; }
-  .art-frame { width: 72%; right: 6%; bottom: 20px; border-radius: 160px 160px 22px 22px; }
-  .hero-visual .mock { width: 64%; left: 0; }
-  .hero-visual .phone { width: 86px; height: 170px; right: 0; padding: 10px 6px 6px; border-width: 4px; }
+  .hero-visual { height: 360px; margin-bottom: 20px; }
+  .art-frame { width: 64%; right: 14%; bottom: 60px; border-radius: 160px 160px 22px 22px; }
+  .hero-visual .mock { width: 52%; left: -2%; bottom: -24px; }
+  .hero-visual .phone { width: 80px; height: 158px; right: 0; bottom: 30px; padding: 10px 6px 6px; border-width: 4px; }
   .mini-hero { min-height: 110px; padding: 16px; margin: 0 14px; }
   .mini-hero strong { font-size: 16px; }
   .mini-hero.sm { min-height: 84px; padding: 10px; }

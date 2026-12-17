@@ -54,7 +54,7 @@ work/               작업사례 샘플 사이트 (가상의 업체, 상단에 �
 ## 사진 출처
 
 Unsplash 무료 라이선스 사진 (상업적 사용 가능)
-- `assets/img/art-leaves.jpg` — photo-1525498128493-380d1990a112 (첫 화면 아치 사진)
+- `assets/img/art-tree.jpg` — photo-1502082553048-f009c37129b9 (첫 화면 아치 사진)
 - `assets/img/art-geometry.jpg` — photo-1487958449943-2429e8be8625
 - `assets/img/art-interior.jpg` — photo-1519710164239-da123dc03ef4
 - `assets/img/art-lake.jpg` — photo-1497436072909-60f360e1d4b1
