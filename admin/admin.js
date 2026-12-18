@@ -112,8 +112,9 @@
   $('login-form').addEventListener('submit', function (e) {
     e.preventDefault();
     var f = e.target, msg = $('login-msg');
-    var id = f.userid.value.trim(), pw = f.password.value;
+    var id = f.userid.value.trim(), pw = f.password.value.trim(); // 복사할 때 딸려 온 앞뒤 빈칸 제거
     if (!id || !pw) { msg.textContent = '아이디와 비밀번호를 입력해 주세요.'; return; }
+    if (HANGUL.test(id + pw)) { msg.textContent = '한글로 입력됐어요. 키보드의 한/영 키를 눌러 영문으로 바꾼 뒤 다시 입력해 주세요.'; return; }
     if (id.indexOf('@') === -1) id += ADMIN_DOMAIN;
     var btn = f.querySelector('button[type="submit"]');
     btn.disabled = true; msg.textContent = '';
@@ -129,6 +130,17 @@
       enter(r.data.user);
     });
   });
+
+  // 비밀번호 보기 · 한글 입력 · Caps Lock 안내 (비밀번호 칸은 가려져 있어 잘못 입력해도 안 보이므로)
+  var HANGUL = /[\u3131-\u318E\uAC00-\uD7A3]/;
+  $('pw-show').addEventListener('change', function () { $('login-form').password.type = this.checked ? 'text' : 'password'; });
+  function loginHint(e) {
+    var f = $('login-form'), h = '';
+    if (HANGUL.test(f.userid.value + f.password.value)) h = '한글 입력 중 (한/영 키 확인)';
+    else if (e && e.getModifierState && e.getModifierState('CapsLock')) h = 'Caps Lock이 켜져 있어요';
+    $('pw-hint').textContent = h;
+  }
+  ['keyup', 'input'].forEach(function (ev) { $('login-form').addEventListener(ev, loginHint); });
 
   $('logout-btn').addEventListener('click', function () { showLogin('로그아웃했어요.'); $('login-msg').className = 'ad-msg ok'; });
 

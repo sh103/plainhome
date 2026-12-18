@@ -45,6 +45,9 @@ body.admin-page { background: #F2F6FC; min-height: 100vh; display: block; }
 .ad-login { display: flex; justify-content: center; padding: 72px 20px; }
 .ad-login-card { width: 100%; max-width: 400px; padding: 34px 30px 30px; display: flex; flex-direction: column; gap: 14px; }
 .ad-login-card h1 { font-size: 24px; letter-spacing: -0.03em; }
+.ad-pw-row .ad-check { white-space: nowrap; }
+.ad-pw-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: -4px; }
+.ad-hint { font-size: 13px; font-weight: 600; color: var(--coral-deep); text-align: right; }
 .ad-sub { color: var(--muted); font-size: 14px; margin-top: -6px; }
 
 /* 탭 */
