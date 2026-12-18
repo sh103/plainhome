@@ -43,11 +43,10 @@
     document.getElementById('r-code').textContent = code || '-';
     document.getElementById('r-msg').textContent = q.get('message') || '-';
     if (code === 'PAY_PROCESS_CANCELED') document.getElementById('title').textContent = '결제를 취소하셨어요';
-    // 다시 결제할 때 견적번호·구분을 그대로 채워 줌
+    // 다시 결제할 때 같은 결제 링크(견적번호·비밀 코드·구분)로 돌아감
     var back = new URLSearchParams();
-    if (q.get('quote')) back.set('quote', q.get('quote'));
-    if (q.get('type')) back.set('type', q.get('type'));
-    if (back.toString()) document.getElementById('retry').href = 'index.html?' + back.toString();
+    ['q', 't', 'kind'].forEach(function (k) { if (q.get(k)) back.set(k, q.get(k)); });
+    if (q.get('q') && q.get('t')) document.getElementById('retry').href = 'index.html?' + back.toString();
   })();
   </script>
 </body>

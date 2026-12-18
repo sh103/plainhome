@@ -72,10 +72,10 @@
   function mailLink(m) { return m ? el('a', { href: 'mailto:' + m, text: m }) : null; }
   function payLink(q, type) {
     var u = new URL('../pay/', location.href);
-    u.searchParams.set('quote', q.quote_no);
-    u.searchParams.set('amount', String(type === '계약금' ? q.deposit_amount : q.balance_amount));
-    u.searchParams.set('type', type);
-    u.searchParams.set('name', q.client_name);
+    // 금액은 링크에 넣지 않음: 결제 서버가 견적 표에서 가져옴. t는 추측할 수 없는 비밀 코드
+    u.searchParams.set('q', q.quote_no);
+    u.searchParams.set('t', q.pay_token);
+    u.searchParams.set('kind', type);
     return u.href;
   }
   function copy(text, label) {
@@ -169,7 +169,7 @@
     if (name === 'inquiries') q = sb.from('inquiries').select('*').order('created_at', { ascending: false }).limit(1000);
     if (name === 'customers') q = sb.from('customers').select('*').order('created_at', { ascending: false }).limit(2000);
     if (name === 'quotes') q = sb.from('quotes').select('*').order('created_at', { ascending: false }).limit(1000);
-    if (name === 'payments') q = sb.from('payments').select('*, quotes(quote_no, client_name)').order('created_at', { ascending: false }).limit(1000);
+    if (name === 'payments') q = sb.from('payments').select('*, quotes(quote_no, client_name)').neq('status', '대기').order('created_at', { ascending: false }).limit(1000);
     return q.then(function (r) {
       if (r.error) { fail(r.error, '목록을 불러오지 못했어요.'); return; }
       data[name] = r.data;
@@ -397,7 +397,7 @@
     Promise.all([
       sb.from('inquiries').select('id, created_at, status, industry').eq('customer_id', id).order('created_at', { ascending: false }),
       sb.from('quotes').select('id, quote_no, total_amount, status').eq('customer_id', id).order('created_at', { ascending: false }),
-      sb.from('payments').select('id, approved_at, created_at, kind, amount, status').eq('customer_id', id).order('created_at', { ascending: false })
+      sb.from('payments').select('id, approved_at, created_at, kind, amount, status').eq('customer_id', id).neq('status', '대기').order('created_at', { ascending: false })
     ]).then(function (rs) {
       if (currentCustomer.id !== id) return;
       var err = rs.filter(function (r) { return r.error; })[0];

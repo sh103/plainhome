@@ -28,28 +28,37 @@
   </header>
 
   <main class="pay-wrap">
-    <p class="test-banner" id="test-banner"><b>테스트 결제</b><span>지금은 시험용 결제입니다. 카드 정보를 입력해도 실제로 돈이 빠져나가지 않아요.</span></p>
+    <p class="test-banner" id="test-banner" hidden><b>테스트 결제</b><span>지금은 시험용 결제입니다. 카드 정보를 입력해도 실제로 돈이 빠져나가지 않아요.</span></p>
 
-    <form class="pay-card" id="pay-form" novalidate>
+    <p class="pay-loading" id="pay-loading">결제 정보를 불러오고 있어요…</p>
+
+    <!-- 결제 링크 없이 들어왔거나 링크가 잘못됐을 때 -->
+    <section class="pay-card result" id="pay-nolink" hidden>
+      <div class="result-icon fail"><svg viewBox="0 0 24 24"><path d="M12 7v6M12 17h.01"/></svg></div>
+      <h1 id="nolink-title">결제 링크로 들어와 주세요</h1>
+      <p class="sub" id="nolink-msg">결제는 플레인홈이 보내 드린 견적서의 결제 링크에서만 할 수 있어요. 링크를 받지 못하셨다면 연락 주세요.</p>
+      <div class="actions">
+        <a href="tel:010-0482-7315" class="btn btn-primary">전화 010-0482-7315</a>
+        <a href="../contact.html" class="btn btn-ghost">문의하기</a>
+      </div>
+    </section>
+
+    <form class="pay-card" id="pay-form" novalidate hidden>
       <h1>홈페이지 제작비 결제</h1>
-      <p class="sub">견적서를 받으신 뒤, 아래 내용을 확인하고 결제해 주세요.</p>
+      <p class="sub">견적 내용을 확인하고 결제해 주세요. 금액은 견적서 그대로 정해져 있어요.</p>
 
-      <div class="pay-type" role="radiogroup" aria-label="결제 구분">
-        <label><input type="radio" name="type" value="계약금" checked><span>계약금</span></label>
-        <label><input type="radio" name="type" value="잔금"><span>잔금</span></label>
-        <label><input type="radio" name="type" value="기타"><span>기타</span></label>
+      <dl class="quote-box">
+        <div><dt>받는 분</dt><dd id="qb-client">-</dd></div>
+        <div><dt>건명</dt><dd id="qb-title">-</dd></div>
+        <div><dt>견적번호</dt><dd id="qb-no">-</dd></div>
+        <div><dt>합계 (부가세 포함)</dt><dd id="qb-total">-</dd></div>
+      </dl>
+
+      <div class="pay-type pay-type-2" role="radiogroup" aria-label="결제 구분">
+        <label><input type="radio" name="kind" value="계약금"><span>계약금<small id="kd-deposit"></small></span></label>
+        <label><input type="radio" name="kind" value="잔금"><span>잔금<small id="kd-balance"></small></span></label>
       </div>
 
-      <div class="inq-row">
-        <label class="inq-field">
-          <span>견적번호 <span class="req">*</span></span>
-          <input name="quote" required maxlength="30" placeholder="PH-20261217-01" autocomplete="off">
-        </label>
-        <label class="inq-field">
-          <span>결제 금액 (원, 부가세 포함) <span class="req">*</span></span>
-          <input name="amount" required inputmode="numeric" placeholder="819,500" autocomplete="off">
-        </label>
-      </div>
       <div class="inq-row">
         <label class="inq-field">
           <span>성함 · 사무소명 <span class="req">*</span></span>

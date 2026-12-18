@@ -32,8 +32,9 @@
         <div><dt>주문번호</dt><dd id="r-order">-</dd></div>
       </dl>
       <div class="actions">
-        <a href="../" class="btn btn-primary">홈으로</a>
-        <a href="../contact.html" class="btn btn-ghost">문의하기</a>
+        <a href="#" class="btn btn-primary" id="receipt" target="_blank" rel="noopener" hidden>영수증 보기</a>
+        <a href="index.html" class="btn btn-primary" id="retry" hidden>다시 결제하기</a>
+        <a href="../" class="btn btn-ghost">홈으로</a>
       </div>
     </section>
   </main>
@@ -41,25 +42,29 @@
   <script>
   (function () {
     'use strict';
-    /* 결제 승인 서버 주소
-       토스페이먼츠는 이 페이지로 돌아온 뒤 "서버"가 시크릿 키로 결제 승인 API를 불러야 결제가 끝납니다.
-       시크릿 키는 홈페이지에 넣으면 안 되므로, 승인 서버(예: Supabase Edge Function)를 만든 뒤 주소를 여기에 적으세요.
-       비어 있으면 테스트 안내만 보여 줍니다. */
-    var CONFIRM_ENDPOINT = '';
+    /* 결제 승인: 토스에서 돌아오면 승인 서버(Supabase Edge Function "pay")가
+       금액을 견적과 다시 맞춰 보고, 시크릿 키로 토스에 승인을 요청합니다. 승인돼야 결제가 끝납니다. */
+    var PAY_API = 'https://yajzocyvoposisoxibhn.supabase.co/functions/v1/pay';
 
     var q = new URLSearchParams(location.search);
     var paymentKey = q.get('paymentKey'), orderId = q.get('orderId'), amount = parseInt(q.get('amount'), 10);
     function $(id) { return document.getElementById(id); }
     function set(id, v) { $(id).textContent = v; }
+    function won(n) { return Number(n).toLocaleString('ko-KR') + '원'; }
     function fail(title, msg) {
       $('icon').className = 'result-icon fail';
       $('icon').innerHTML = '<svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg>';
       set('title', title); set('message', msg);
+      var retry = $('retry');
+      if (q.get('q') && q.get('t')) {
+        retry.href = 'index.html?' + new URLSearchParams({ q: q.get('q'), t: q.get('t'), kind: q.get('kind') || '' }).toString();
+        retry.hidden = false;
+      }
     }
 
-    set('r-quote', q.get('quote') || '-');
-    set('r-type', q.get('type') || '-');
-    set('r-amount', isNaN(amount) ? '-' : amount.toLocaleString('ko-KR') + '원');
+    set('r-quote', q.get('q') || '-');
+    set('r-type', q.get('kind') || '-');
+    set('r-amount', isNaN(amount) ? '-' : won(amount));
     set('r-order', orderId || '-');
 
     if (!paymentKey || !orderId || isNaN(amount)) {
@@ -67,34 +72,33 @@
       return;
     }
 
-    // 결제 요청 때 저장한 금액과 같은지 확인 (금액 조작 방지 1차 확인 — 최종 확인은 승인 서버에서)
+    // 결제 요청 때 저장한 금액과 같은지 1차 확인 (최종 확인은 승인 서버가 견적 표와 비교)
     var saved = null;
     try { saved = JSON.parse(sessionStorage.getItem('plainhome-pay')); } catch (e) {}
     if (saved && (saved.orderId !== orderId || saved.amount !== amount)) {
-      fail('결제 금액이 맞지 않아요', '요청한 금액과 다르게 결제가 시도되어 진행하지 않았습니다. 다시 결제해 주세요.');
+      fail('결제 금액이 맞지 않아요', '요청한 금액과 다르게 결제가 시도되어 진행하지 않았습니다. 결제는 되지 않았어요.');
       return;
     }
 
-    if (!CONFIRM_ENDPOINT) {
-      set('title', '테스트 결제가 끝났어요');
-      set('message', '시험용 결제라 실제로 돈이 빠져나가지 않았습니다. 실제 서비스에서는 이 단계에서 결제 승인이 이루어집니다.');
-      return;
-    }
-
-    fetch(CONFIRM_ENDPOINT, {
+    fetch(PAY_API, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ paymentKey: paymentKey, orderId: orderId, amount: amount })
+      body: JSON.stringify({ action: 'confirm', paymentKey: paymentKey, orderId: orderId, amount: amount })
     })
-      .then(function (res) { return res.json().then(function (data) { return { ok: res.ok, data: data }; }); })
+      .then(function (res) { return res.json(); })
       .then(function (r) {
-        if (!r.ok) throw new Error((r.data && r.data.message) || '승인 실패');
+        if (!r.ok) throw new Error(r.message || '승인 실패');
         try { sessionStorage.removeItem('plainhome-pay'); } catch (e) {}
-        set('title', '결제가 완료되었어요');
-        set('message', '감사합니다. 영수증은 입력하신 이메일로 발송됩니다.');
+        set('title', r.test ? '테스트 결제가 완료되었어요' : '결제가 완료되었어요');
+        set('message', r.test ? '시험용 결제라 실제로 돈이 빠져나가지 않았습니다. 결제 기록은 정상적으로 남았어요.'
+                              : '감사합니다. 결제 내역은 아래 영수증에서 확인하실 수 있어요.');
+        if (r.quote_no) set('r-quote', r.quote_no);
+        if (r.kind) set('r-type', r.kind + (r.method ? ' · ' + r.method : ''));
+        set('r-amount', won(r.amount));
+        if (r.receiptUrl && /^https:\/\//.test(r.receiptUrl)) { $('receipt').href = r.receiptUrl; $('receipt').hidden = false; }
       })
       .catch(function (err) {
-        fail('결제를 완료하지 못했어요', err.message + ' · 결제되지 않았으니 다시 시도하시거나 010-0482-7315로 연락 주세요.');
+        fail('결제를 완료하지 못했어요', err.message + ' 문제가 계속되면 010-0482-7315로 연락 주세요.');
       });
   })();
   </script>
